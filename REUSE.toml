@@ -22,6 +22,7 @@ path = [
   "src/_includes/**",
   "src/_data/**",
   "src/assets/css/**",
+  "src/assets/js/**",
 ]
 SPDX-FileCopyrightText = "2026 Le groupe d'enquête design-communs, CY école de design"
 SPDX-License-Identifier = "MIT"

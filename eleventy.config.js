@@ -36,6 +36,18 @@ export default function (eleventyConfig) {
     })),
   ]);
 
+  // Adresse publique du site, sans « / » final (vide en local : la mention de réutilisation
+  // cite alors le fichier source sur la forge). Fournie par la publication via URL_SITE.
+  eleventyConfig.addGlobalData("urlSite", (process.env.URL_SITE || "").replace(/\/$/, ""));
+
+  // Titulaires des droits, pour une mention de source :
+  // ["2026 Le groupe… <https://…>"] → « Le groupe… » (sans année ni adresse).
+  eleventyConfig.addFilter("titulaires", (auteurs) =>
+    auteurs
+      .map((a) => a.replace(/\s*<[^>]+>\s*$/, "").replace(/^\d{4}(-\d{4})?\s+/, ""))
+      .join(", "),
+  );
+
   // « Nom <https://…> » → { nom, url }
   eleventyConfig.addFilter("auteur", (texte) => {
     const m = texte.match(/^(.*?)\s*<([^>]+)>\s*$/);

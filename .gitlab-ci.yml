@@ -12,6 +12,8 @@ pages:
     - npm ci
     # Chemin du site sur GitLab Pages : « / » avec un domaine unique, « /design-communs/ » sinon.
     - export CHEMIN_BASE="$(echo "$CI_PAGES_URL" | sed -E 's#^https?://[^/]+##')/"
+    # Adresse publique du site, citée dans la mention « Réutiliser cette page ».
+    - export URL_SITE="$CI_PAGES_URL"
     - npx @11ty/eleventy
     - mv _site public
   artifacts:

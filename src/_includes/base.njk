@@ -15,6 +15,7 @@
   <link rel="preload" href="/assets/fonts/Lineal-Black.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/OrticaLinear-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/reutiliser.js" defer></script>
 </head>
 <body class="{{ classePage or 'page' }}">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -38,6 +39,35 @@
   <div class="feuille">
     <main id="contenu" class="texte">
       {{ content | safe }}
+
+      {#- Réutiliser cette page : la mention de source à reproduire, et le texte source. #}
+      {%- set cheminSource = page.inputPath | cheminDepot %}
+      {%- set annotationTexte = page.inputPath | annotationPour(ressources) %}
+      {%- if annotationTexte %}
+      {%- set urlPage = (urlSite + page.url) if urlSite else (site.forge + "/" + site.depot + "/-/blob/" + site.branche + "/" + cheminSource) %}
+      {%- set estCcBySa = annotationTexte.licence == "CC-BY-SA-4.0" %}
+      <section class="reutiliser" aria-labelledby="titre-reutiliser">
+        <h2 id="titre-reutiliser">Réutiliser cette page</h2>
+        {%- if estCcBySa %}
+        <p>Cette page est sous licence <a href="/licences/{{ annotationTexte.licence }}.txt">{{ site.licenceContenu }}</a>. Vous pouvez la copier, la modifier et la republier, même à des fins commerciales, à deux conditions : citer sa source, et publier votre version sous la même licence.</p>
+        {%- else %}
+        <p>Cette page est sous <a href="/licences/{{ annotationTexte.licence }}.txt">{{ licences[annotationTexte.licence] or annotationTexte.licence }}</a>. Lisez ses conditions avant de la reprendre.</p>
+        {%- endif %}
+        <h3 id="titre-mention">La mention à reproduire</h3>
+        <p class="reutiliser__mention" id="mention-source">«&nbsp;{{ title or site.titre }}&nbsp;», par {{ annotationTexte.auteurs | titulaires }}. Source&nbsp;: {{ urlPage }}. Licence&nbsp;: {% if estCcBySa %}{{ site.licenceContenu }} (https://creativecommons.org/licenses/by-sa/4.0/deed.fr){% else %}{{ licences[annotationTexte.licence] or annotationTexte.licence }}{% endif %}.</p>
+        <div class="reutiliser__actions">
+          <button type="button" class="bouton-secondaire" data-copier="mention-source" hidden>
+            {{ "src/assets/icons/copy.svg" | svgEnLigne | safe }}
+            <span>Copier la mention</span>
+          </button>
+          <a class="bouton-secondaire" href="{{ site.forge }}/{{ site.depot }}/-/raw/{{ site.branche }}/{{ cheminSource }}?inline=false">
+            {{ "src/assets/icons/download.svg" | svgEnLigne | safe }}
+            <span>{% if cheminSource.endsWith(".md") %}Télécharger le texte (Markdown){% else %}Télécharger le code source de la page{% endif %}</span>
+          </a>
+        </div>
+        <p class="reutiliser__etat" role="status"></p>
+      </section>
+      {%- endif %}
     </main>
 
     <aside class="nomenclature" aria-labelledby="titre-nomenclature">
