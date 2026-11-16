@@ -42,7 +42,7 @@ function reperer() {
       return; // Sélecteur invalide : la pièce n'est simplement pas repérée.
     }
     for (const el of elements) {
-      // Un même élément peut relever de plusieurs pièces (texte CC BY-SA + police Ortica).
+      // Un même élément peut relever de plusieurs pièces.
       if (!numeros.has(el)) numeros.set(el, []);
       numeros.get(el).push(i + 1);
       el.dataset.couche = ligne.dataset.couche;
@@ -54,8 +54,11 @@ function reperer() {
 // Dessine les renvois dans un calque superposé au texte. Les positions sont mesurées
 // une fois les pièces soulevées, pour que chaque trait aboutisse sur la pièce.
 let calque = null;
+// Pièce → éléments de son renvoi (groupe de numéros, trait, point d'attache).
+let renvois = new Map();
 function tracerRenvois({ anime }) {
   calque?.remove();
+  renvois = new Map();
   calque = document.createElement("div");
   calque.className = "renvois";
   calque.setAttribute("aria-hidden", "true");
@@ -75,8 +78,10 @@ function tracerRenvois({ anime }) {
     .sort((a, b) => a.r.top - b.r.top);
 
   let basPrecedent = -Infinity;
-  for (const { nums, r } of liste) {
+  for (const { el, nums, r } of liste) {
     const largeur = nums.length * DIAMETRE + (nums.length - 1) * ECART;
+    const traces = [];
+    renvois.set(el, traces);
     const cibleX = r.left - cadre.left - 4;
     const cibleY = r.top - cadre.top + Math.min(18, r.height / 2);
 
@@ -112,12 +117,14 @@ function tracerRenvois({ anime }) {
       point.setAttribute("cy", cibleY);
       point.setAttribute("r", 3);
       svg.append(point);
+      traces.push(trait, point);
     } else {
       // Pas de marge : les numéros se posent au-dessus de la pièce, sans trait.
       groupe.style.left = `${cibleX}px`;
       groupe.style.top = `${r.top - cadre.top - DIAMETRE - 2}px`;
     }
     calque.append(groupe);
+    traces.push(groupe);
   }
 
   if (anime) {
@@ -126,6 +133,34 @@ function tracerRenvois({ anime }) {
   } else {
     calque.classList.add("traces");
   }
+}
+
+// La nomenclature vivante : survoler une ligne de la légende isole ses pièces sur la
+// planche (le reste s'efface), avec leurs renvois. Seulement depuis la légende : le
+// survol du texte, lui, ne change rien, pour ne pas gêner la lecture.
+function allumer(numerosLignes) {
+  if (!demontee || !pieces) return;
+  contenu.classList.add("focalise");
+  calque?.classList.add("focalise");
+  lignes.forEach((ligne, i) => {
+    const allumee = numerosLignes.has(i + 1);
+    ligne.classList.toggle("allume", allumee);
+    // Pièces hors du contenu (les icônes des boutons du bandeau) : allumées, sans renvoi.
+    if (ligne.dataset.ailleurs) {
+      for (const el of document.querySelectorAll(ligne.dataset.ailleurs)) el.classList.toggle("allume", allumee);
+    }
+  });
+  for (const [el, nums] of pieces) {
+    const allume = nums.some((n) => numerosLignes.has(n));
+    el.classList.toggle("allume", allume);
+    for (const t of renvois.get(el) ?? []) t.classList.toggle("allume", allume);
+  }
+}
+
+function eteindre() {
+  contenu.classList.remove("focalise");
+  calque?.classList.remove("focalise");
+  for (const e of document.querySelectorAll(".allume")) e.classList.remove("allume");
 }
 
 let demontee = false;
@@ -146,6 +181,7 @@ function demonter() {
 
 function remonter() {
   clearTimeout(minuterie);
+  eteindre();
   demontee = false;
   libelle.textContent = "Démonter";
   bouton.setAttribute("aria-expanded", "false");
@@ -169,6 +205,15 @@ if (bouton && contenu && lignes.length) {
       bouton.focus();
     }
   });
+  // Nomenclature vivante, depuis une ligne : au survol ou au focus (son lien de licence).
+  lignes.forEach((ligne, i) => {
+    const allumerLigne = () => allumer(new Set([i + 1]));
+    ligne.addEventListener("mouseenter", allumerLigne);
+    ligne.addEventListener("focusin", allumerLigne);
+    ligne.addEventListener("mouseleave", eteindre);
+    ligne.addEventListener("focusout", eteindre);
+  });
+
   // La mise en page change avec la largeur de la fenêtre : on retrace les renvois.
   let attente;
   addEventListener("resize", () => {

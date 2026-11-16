@@ -849,7 +849,9 @@ strong {
     transform 320ms var(--courbe),
     box-shadow 320ms var(--courbe),
     background-color 320ms var(--courbe),
-    outline-color 240ms var(--courbe);
+    outline-color 240ms var(--courbe),
+    color 180ms var(--courbe),
+    opacity 180ms var(--courbe);
 }
 /* La feuille : le papier quadrillé apparaît sous les pièces. */
 .texte.demontee {
@@ -870,17 +872,19 @@ strong {
   outline: 2px solid var(--cobalt);
   outline-offset: 0;
 }
+/* --ombre : la couleur de l'ombre, estompée quand la pièce est éteinte
+   (nomenclature vivante, plus bas). */
 .demontee [data-couche="titres"] {
   transform: translate(-4px, -4px);
-  box-shadow: 4px 4px 0 var(--encre);
+  box-shadow: 4px 4px 0 var(--ombre, var(--encre));
 }
 .demontee [data-couche="icones"] {
   transform: translate(-6px, -6px);
-  box-shadow: 6px 6px 0 var(--encre);
+  box-shadow: 6px 6px 0 var(--ombre, var(--encre));
 }
 .demontee [data-couche="illustrations"] {
   transform: translate(-10px, -10px);
-  box-shadow: 10px 10px 0 var(--encre);
+  box-shadow: 10px 10px 0 var(--ombre, var(--encre));
 }
 /* Ordre du démontage : les illustrations se détachent d'abord, le texte en dernier. */
 .demontee [data-couche="illustrations"] { transition-delay: 0ms; }
@@ -921,7 +925,10 @@ strong {
   /* Le trait se dessine du numéro vers la pièce. */
   stroke-dasharray: var(--longueur);
   stroke-dashoffset: var(--longueur);
-  transition: stroke-dashoffset 420ms var(--courbe);
+  transition:
+    stroke-dashoffset 420ms var(--courbe),
+    opacity 180ms var(--courbe),
+    stroke-width 180ms var(--courbe);
 }
 .renvois circle {
   fill: var(--cobalt);
@@ -956,6 +963,64 @@ strong {
 .renvois.traces circle {
   opacity: 1;
 }
+/* La nomenclature vivante : survoler une ligne de la légende isole ses pièces sur la
+   planche. Tout le reste s'estompe, boutons et filets compris : on baisse l'opacité
+   de chaque branche qui ne contient aucune pièce allumée, au niveau le plus haut
+   possible. Un bloc qui contient une pièce allumée n'est donc pas estompé en entier :
+   seules ses autres parties le sont, et la pièce allumée reste nette. */
+.nomenclature__liste > li {
+  transition: background-color 180ms var(--courbe);
+}
+/* Les pièces ont déjà leur transition (avec les délais du démontage) ; les autres
+   éléments de la page reçoivent seulement un fondu d'opacité. */
+.texte--atelier :not([data-couche], .renvois, .renvois *) {
+  transition: opacity 180ms var(--courbe);
+}
+.texte.focalise > :not(.allume, :has(.allume), .renvois),
+.texte.focalise :has(.allume):not(.renvois, .renvois *) > :not(.allume, :has(.allume)) {
+  opacity: 0.3;
+}
+/* Les contours et ombres des blocs qui restent visibles parce qu'ils contiennent
+   une pièce allumée s'estompent aussi. */
+.texte.focalise [data-couche]:not(.allume) {
+  --ombre: var(--quadrillage);
+  outline-color: var(--quadrillage);
+}
+.texte.focalise :has(.allume):not(.allume, .renvois, .renvois *) {
+  border-color: var(--quadrillage);
+}
+.texte.focalise [data-couche].allume {
+  outline: 2px solid var(--cobalt);
+}
+.renvois.focalise :is(path, circle):not(.allume) {
+  opacity: 0.15;
+}
+/* Le point d'attache attend la fin du tracé pour apparaître, mais s'éteint sans attendre. */
+.renvois.focalise circle {
+  transition-delay: 0s;
+}
+.renvois.focalise .groupe-reperes:not(.allume) {
+  opacity: 0.25;
+}
+.renvois.focalise path.allume {
+  stroke-width: 2.5;
+}
+.nomenclature__liste > li.allume {
+  background: var(--surligneur);
+}
+/* Pièces hors de la page (icônes des boutons du bandeau) : surlignées comme leur ligne. */
+.bandeau__outils svg {
+  transition:
+    background-color 180ms var(--courbe),
+    outline-color 180ms var(--courbe);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.bandeau__outils svg.allume {
+  background: var(--surligneur);
+  outline-color: var(--cobalt);
+}
+
 /* Le cadre de la feuille démontée déborde légèrement de sa colonne : on coupe ce qui
    dépasserait de la page (« clip » ne crée pas de zone de défilement : la marge
    reste collante). */

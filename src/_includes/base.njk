@@ -7,7 +7,7 @@
 {%- set pieces = [
   { libelle: "Titres : police Lineal", chemin: "src/assets/fonts/Lineal-Black.woff2", cibles: "h1, h2, h3", couche: "titres" },
   { libelle: "Texte courant : police Ortica", chemin: "src/assets/fonts/OrticaLinear-Regular.woff2", cibles: blocsDeTexte, couche: "texte" },
-  { libelle: "Icônes : Lucide", chemin: "src/assets/icons/pencil.svg", cibles: "svg", couche: "icones" }
+  { libelle: ("Icônes des boutons du bandeau et de la page : Lucide" if "<svg" in content else "Icônes des boutons du bandeau : Lucide"), chemin: "src/assets/icons/pencil.svg", cibles: "svg", couche: "icones", ailleurs: ".bandeau__outils svg" }
 ] | avecIllustrations(illustrations) -%}
 <!doctype html>
 <html lang="fr">
@@ -82,7 +82,7 @@
       <ol class="nomenclature__liste">
         {%- for piece in pieces %}
         {%- set annotation = piece.chemin | annotationPour(ressources) %}
-        <li data-cibles="{{ piece.cibles }}" data-couche="{{ piece.couche }}">
+        <li data-cibles="{{ piece.cibles }}" data-couche="{{ piece.couche }}"{% if piece.ailleurs %} data-ailleurs="{{ piece.ailleurs }}"{% endif %}>
           <span class="nomenclature__libelle">{{ piece.libelle }}</span>
           {%- if annotation %}
           <span class="nomenclature__licence"><a href="/licences/#licence-{{ annotation.licence }}">{{ licences[annotation.licence] or annotation.licence }}</a></span>
