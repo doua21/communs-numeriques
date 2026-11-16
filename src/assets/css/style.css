@@ -386,6 +386,95 @@ strong {
   font-weight: 700;
 }
 
+/* Licences en clair : cinq questions par licence, une réponse écrite (jamais la couleur seule). */
+.legende-droits {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  font-size: 0.95rem;
+}
+.legende-droits li {
+  margin-block-end: 0.4rem;
+}
+.reponse {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  font-family: var(--titre);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 2px solid var(--encre);
+  white-space: nowrap;
+}
+.reponse--libre {
+  background: var(--papier);
+  color: var(--cobalt);
+  border-color: var(--cobalt);
+}
+.reponse--condition {
+  background: var(--surligneur);
+  color: var(--encre);
+}
+.reponse--restriction {
+  background: var(--encre);
+  color: var(--papier);
+}
+.licence-claire {
+  margin-block-start: 3rem;
+  padding-block-start: 1rem;
+  border-block-start: 2px solid var(--encre);
+  scroll-margin-top: 1rem;
+}
+.licence-claire h2 {
+  margin-block-start: 0;
+}
+.licence-claire__usage {
+  font-family: var(--titre);
+  font-size: 0.95rem;
+}
+.droits {
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+.droit {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding-block: 0.6rem;
+  border-block-start: 1px solid var(--trait);
+}
+.droit__icone svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.droit__libelle {
+  font-family: var(--titre);
+  font-weight: 500;
+}
+.droit__precision {
+  grid-column: 2 / -1;
+  margin-block-start: 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.licence-claire__attention {
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--encre);
+  background: var(--papier);
+}
+.licence-claire__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.licence-claire__liens a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
 /* Sur un écran peu haut, la nomenclature dépasserait la fenêtre : elle défile avec le texte. */
 @media (max-height: 50rem) {
   .nomenclature {

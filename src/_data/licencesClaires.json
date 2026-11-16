@@ -1,0 +1,83 @@
+{
+  "questions": [
+    { "cle": "copier", "libelle": "Copier et diffuser", "icone": "copy" },
+    { "cle": "modifier", "libelle": "Modifier", "icone": "pencil" },
+    { "cle": "commercial", "libelle": "Usage commercial", "icone": "euro" },
+    { "cle": "citer", "libelle": "Citer l'auteur", "icone": "message-square-quote" },
+    { "cle": "memeLicence", "libelle": "Garder la même licence", "icone": "refresh-cw" }
+  ],
+  "tons": {
+    "libre": "Ce que la licence vous laisse libre de faire",
+    "condition": "Ce que la licence vous oblige à faire",
+    "restriction": "Ce que la licence vous interdit en partie"
+  },
+  "licences": [
+    {
+      "id": "CC-BY-SA-4.0",
+      "pourQuoi": "les textes du site",
+      "resume": "Vous pouvez tout faire, à deux conditions : citer la source, et partager votre version sous la même licence.",
+      "droits": {
+        "copier": { "reponse": "Oui", "ton": "libre" },
+        "modifier": { "reponse": "Oui", "ton": "libre" },
+        "commercial": { "reponse": "Oui", "ton": "libre" },
+        "citer": { "reponse": "Obligatoire", "ton": "condition", "precision": "Le nom de l'auteur, le titre, un lien vers la source et vers la licence. Indiquez aussi si vous avez modifié l'œuvre." },
+        "memeLicence": { "reponse": "Obligatoire", "ton": "condition", "precision": "Votre version modifiée doit être publiée sous CC BY-SA, ou sous une licence déclarée compatible." }
+      },
+      "attention": "Vous ne pouvez pas ajouter de restriction, juridique ou technique, qui empêcherait les autres de faire ce que la licence leur permet.",
+      "texteOfficiel": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr"
+    },
+    {
+      "id": "OFL-1.1",
+      "pourQuoi": "les polices Lineal et Ortica",
+      "resume": "Vous pouvez utiliser la police partout, même dans un travail vendu. La police elle-même reste libre : on ne peut ni la vendre seule, ni changer sa licence.",
+      "droits": {
+        "copier": { "reponse": "Oui", "ton": "libre" },
+        "modifier": { "reponse": "Oui", "ton": "libre", "precision": "Si la police déclare un « nom réservé », votre version modifiée doit porter un autre nom." },
+        "commercial": { "reponse": "En partie", "ton": "restriction", "precision": "Une affiche, un livre ou un site composés avec la police peuvent être vendus. La police ne peut pas être vendue seule." },
+        "citer": { "reponse": "Pour la police seulement", "ton": "condition", "precision": "Toute copie de la police garde sa mention de copyright et le texte de la licence. Les documents composés avec elle n'ont rien à mentionner." },
+        "memeLicence": { "reponse": "Pour la police seulement", "ton": "condition", "precision": "La police et ses versions modifiées restent sous OFL. Les documents composés avec elle peuvent être sous la licence de votre choix." }
+      },
+      "texteOfficiel": "https://openfontlicense.org"
+    },
+    {
+      "id": "MIT",
+      "pourQuoi": "le code du site",
+      "resume": "Vous pouvez tout faire, même fermer le code dans un produit vendu, à condition de garder la mention de l'auteur.",
+      "droits": {
+        "copier": { "reponse": "Oui", "ton": "libre" },
+        "modifier": { "reponse": "Oui", "ton": "libre" },
+        "commercial": { "reponse": "Oui", "ton": "libre" },
+        "citer": { "reponse": "Obligatoire", "ton": "condition", "precision": "Gardez la mention de copyright et le texte de la licence dans les copies du code." },
+        "memeLicence": { "reponse": "Non", "ton": "libre", "precision": "Votre version peut être sous la licence de votre choix, y compris fermée." }
+      },
+      "attention": "Le code est fourni sans aucune garantie."
+    },
+    {
+      "id": "ISC",
+      "pourQuoi": "les icônes Lucide",
+      "resume": "La même chose que la licence MIT, dans un texte plus court.",
+      "droits": {
+        "copier": { "reponse": "Oui", "ton": "libre" },
+        "modifier": { "reponse": "Oui", "ton": "libre" },
+        "commercial": { "reponse": "Oui", "ton": "libre" },
+        "citer": { "reponse": "Obligatoire", "ton": "condition", "precision": "Gardez la mention de copyright et le texte de la licence dans les copies." },
+        "memeLicence": { "reponse": "Non", "ton": "libre", "precision": "Votre version peut être sous la licence de votre choix." }
+      },
+      "attention": "Les icônes sont fournies sans aucune garantie."
+    },
+    {
+      "id": "LicenseRef-CocoMaterial",
+      "pourQuoi": "les illustrations CocoMaterial",
+      "resume": "Presque tout est permis, sans même citer l'autrice. Une seule réserve : ne pas reconstituer le service CocoMaterial.",
+      "droits": {
+        "copier": { "reponse": "Oui", "ton": "libre" },
+        "modifier": { "reponse": "Oui", "ton": "libre", "precision": "L'autrice autorise à s'en servir « pour tout ce que vous voulez »." },
+        "commercial": { "reponse": "Oui", "ton": "libre" },
+        "citer": { "reponse": "Facultatif", "ton": "libre", "precision": "L'autrice ne l'exige pas, mais l'apprécie." },
+        "memeLicence": { "reponse": "Non", "ton": "libre" }
+      },
+      "attention": "Interdit : rassembler les illustrations pour reproduire le service CocoMaterial. C'est ce qui distingue ces conditions d'un versement au domaine public.",
+      "texteOfficiel": "https://cocomaterial.com"
+    }
+  ]
+}

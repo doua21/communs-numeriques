@@ -6,7 +6,7 @@ permalink: /colophon/
 ---
 <h1>Colophon</h1>
 
-<p class="chapeau">L'origine et la licence de chaque fichier de ce site. Ce registre est généré à partir du fichier <code>REUSE.toml</code> du dépôt : il ne peut pas dire autre chose que ce que le dépôt déclare.</p>
+<p class="chapeau">L'origine et la licence de chaque fichier de ce site. Ce registre est généré à partir du fichier <code>REUSE.toml</code> du dépôt : il ne peut pas dire autre chose que ce que le dépôt déclare. Pour savoir ce que chaque licence vous autorise, voyez <a href="/licences/">les licences en clair</a>.</p>
 
 <table class="registre">
   <thead>
@@ -26,7 +26,7 @@ permalink: /colophon/
         {% if auteur.url %}<a href="{{ auteur.url }}">{{ auteur.nom }}</a>{% else %}{{ auteur.nom }}{% endif %}{% if not loop.last %}<br>{% endif %}
         {%- endfor %}
       </td>
-      <td><a href="/licences/{{ r.licence }}.txt">{{ licences[r.licence] or r.licence }}</a></td>
+      <td><a href="/licences/#licence-{{ r.licence }}">{{ licences[r.licence] or r.licence }}</a></td>
     </tr>
     {%- endfor %}
   </tbody>

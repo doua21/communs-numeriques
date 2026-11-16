@@ -40,6 +40,12 @@ export default function (eleventyConfig) {
   // cite alors le fichier source sur la forge). Fournie par la publication via URL_SITE.
   eleventyConfig.addGlobalData("urlSite", (process.env.URL_SITE || "").replace(/\/$/, ""));
 
+  // Licences déclarées dans REUSE.toml mais pas encore expliquées dans licencesClaires.json.
+  eleventyConfig.addFilter("licencesSansResume", (ressources, expliquees) => {
+    const ids = new Set(expliquees.map((l) => l.id));
+    return [...new Set(ressources.map((r) => r.licence))].filter((id) => !ids.has(id));
+  });
+
   // Titulaires des droits, pour une mention de source :
   // ["2026 Le groupe… <https://…>"] → « Le groupe… » (sans année ni adresse).
   eleventyConfig.addFilter("titulaires", (auteurs) =>

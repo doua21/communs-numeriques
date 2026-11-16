@@ -1,0 +1,61 @@
+---
+layout: base.njk
+title: Ce que les licences vous autorisent
+description: Les licences des textes, polices, icônes, illustrations et du code de ce site, expliquées en clair.
+permalink: /licences/
+---
+<h1>Ce que les licences vous autorisent</h1>
+
+<p class="chapeau">Une ressource libre ne sert à rien si personne ne comprend ce qu'il a le droit d'en faire. Voici chaque licence utilisée sur ce site, ramenée à cinq questions.</p>
+
+<p>Ces résumés ne remplacent pas les textes des licences, qui seuls ont une valeur juridique. Chaque résumé renvoie au texte complet.</p>
+
+<ul class="legende-droits" aria-label="Légende">
+  {%- for ton, sens in licencesClaires.tons %}
+  <li><span class="reponse reponse--{{ ton }}">{{ "Oui" if ton == "libre" else ("Obligatoire" if ton == "condition" else "En partie") }}</span> {{ sens }}</li>
+  {%- endfor %}
+</ul>
+
+{%- for licence in licencesClaires.licences %}
+<section class="licence-claire" id="licence-{{ licence.id }}" aria-labelledby="titre-{{ licence.id }}">
+  <h2 id="titre-{{ licence.id }}">{{ licences[licence.id] or licence.id }}</h2>
+  <p class="licence-claire__usage">Sur ce site : {{ licence.pourQuoi }}.</p>
+  <p>{{ licence.resume }}</p>
+
+  <ul class="droits">
+    {%- for q in licencesClaires.questions %}
+    {%- set d = licence.droits[q.cle] %}
+    <li class="droit">
+      <span class="droit__icone">{{ ("src/assets/icons/" + q.icone + ".svg") | svgEnLigne | safe }}</span>
+      <span class="droit__libelle">{{ q.libelle }}</span>
+      <span class="reponse reponse--{{ d.ton }}">{{ d.reponse }}</span>
+      {%- if d.precision %}
+      <span class="droit__precision">{{ d.precision }}</span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+
+  {%- if licence.attention %}
+  <p class="licence-claire__attention"><strong>À savoir :</strong> {{ licence.attention }}</p>
+  {%- endif %}
+
+  <p class="licence-claire__liens">
+    <a href="/licences/{{ licence.id }}.txt">Lire le texte complet</a>
+    {%- if licence.texteOfficiel %}
+    <a href="{{ licence.texteOfficiel }}">Page officielle de la licence</a>
+    {%- endif %}
+  </p>
+</section>
+{%- endfor %}
+
+{%- set manquantes = ressources | licencesSansResume(licencesClaires.licences) %}
+{%- for id in manquantes %}
+<section class="licence-claire" id="licence-{{ id }}" aria-labelledby="titre-{{ id }}">
+  <h2 id="titre-{{ id }}">{{ licences[id] or id }}</h2>
+  <div class="chantier">
+    <p>Cette licence est déclarée dans <code>REUSE.toml</code>, mais pas encore expliquée ici. Ajoutez son résumé dans <code>src/_data/licencesClaires.json</code>.</p>
+  </div>
+  <p class="licence-claire__liens"><a href="/licences/{{ id }}.txt">Lire le texte complet</a></p>
+</section>
+{%- endfor %}
