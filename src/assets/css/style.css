@@ -323,6 +323,67 @@ strong {
   font-size: 0.875rem;
 }
 
+/* Sur un écran peu haut, la nomenclature dépasserait la fenêtre : elle défile avec le texte. */
+@media (max-height: 50rem) {
+  .nomenclature {
+    position: static;
+  }
+}
+
+/* Historique : les personnes derrière la page, tirées de Git. */
+.historique {
+  margin-block-start: 1.5rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 2px solid var(--encre);
+}
+.historique h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+.historique p {
+  margin: 0 0 0.3rem;
+}
+.historique a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+.historique__liste {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+/* Une ligne de temps : un trait vertical relie les versions, une pastille marque chacune. */
+.historique__liste li {
+  position: relative;
+  padding: 0 0 0.6rem 1.1rem;
+  border-inline-start: 2px solid var(--trait);
+}
+.historique__liste li:last-child {
+  border-inline-start-color: transparent;
+}
+.historique__liste li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -0.4rem;
+  top: 0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--papier);
+  border: 2px solid var(--cobalt);
+}
+.historique__liste li:first-child::before {
+  background: var(--cobalt);
+}
+.historique__message {
+  font-weight: 500;
+}
+.historique__meta {
+  display: block;
+  font-size: 0.85rem;
+}
+
 /* Pied */
 
 .pied {

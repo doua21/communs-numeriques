@@ -61,6 +61,28 @@
         <span>Modifier cette page</span>
       </a>
       <p class="nomenclature__note">Il faut un compte {{ site.nomForge }}. <a href="/contribuer/">Pourquoi, et comment faire sans</a>.</p>
+
+      {%- set versions = page.inputPath | historique %}
+      {%- set maxVersions = 6 %}
+      <section class="historique" aria-labelledby="titre-historique">
+        <h3 id="titre-historique">Historique de cette page</h3>
+        {%- if versions.length %}
+        <ol class="historique__liste">
+          {%- for v in versions.slice(0, maxVersions) %}
+          <li>
+            <a class="historique__message" href="{{ site.forge }}/{{ site.depot }}/-/commit/{{ v.hash }}">{{ v.message }}</a>
+            <span class="historique__meta">{{ v.auteur }}, <time datetime="{{ v.date }}">{{ v.dateLisible }}</time></span>
+          </li>
+          {%- endfor %}
+        </ol>
+        {%- if versions.length > maxVersions %}
+        <p>Et {{ versions.length - maxVersions }} version{% if versions.length - maxVersions > 1 %}s{% endif %} plus ancienne{% if versions.length - maxVersions > 1 %}s{% endif %}.</p>
+        {%- endif %}
+        <p><a href="{{ site.forge }}/{{ site.depot }}/-/commits/{{ site.branche }}/{{ page.inputPath | cheminDepot }}">Tout l'historique sur {{ site.nomForge }}</a></p>
+        {%- else %}
+        <p>Cette page n'a pas encore été enregistrée dans l'historique du dépôt.</p>
+        {%- endif %}
+      </section>
     </aside>
   </div>
 

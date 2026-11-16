@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 
@@ -39,6 +40,41 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("auteur", (texte) => {
     const m = texte.match(/^(.*?)\s*<([^>]+)>\s*$/);
     return m ? { nom: m[1], url: m[2] } : { nom: texte, url: null };
+  });
+
+  // Historique Git d'un fichier : chaque version, de la plus récente à la plus ancienne,
+  // avec son auteur, sa date et le message du commit.
+  // Renvoie une liste vide si le fichier n'a encore jamais été enregistré (ou si Git est absent).
+  // La date affichée est le jour de l'auteur (celui de son fuseau, lu dans le commit),
+  // quel que soit le fuseau de la machine qui génère le site.
+  const formatDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
+  eleventyConfig.addFilter("historique", (chemin) => {
+    let sortie;
+    try {
+      sortie = execFileSync(
+        "git",
+        ["log", "--follow", "--format=%H%x09%aN%x09%aE%x09%aI%x09%s", "--", chemin.replace(/^\.\//, "")],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+      );
+    } catch {
+      return [];
+    }
+    const versions = sortie.trim().split("\n").filter(Boolean).map((ligne) => {
+      const [hash, nom, email, date, ...message] = ligne.split("\t");
+      return { hash, nom, email: email.toLowerCase(), date, message: message.join(" ") };
+    });
+    // Une personne = une adresse e-mail, même si elle a commité sous plusieurs noms
+    // (« Morgane » sur son ordinateur, « Morgane P » depuis le site de la forge) :
+    // chaque version porte le nom le plus récent de la personne. L'adresse ne sort jamais de ce filtre.
+    const nomRecent = new Map();
+    for (const v of versions) if (!nomRecent.has(v.email)) nomRecent.set(v.email, v.nom);
+    return versions.map(({ hash, email, date, message }) => ({
+      hash,
+      auteur: nomRecent.get(email),
+      date: date.slice(0, 10),
+      dateLisible: formatDate.format(new Date(`${date.slice(0, 10)}T00:00:00Z`)),
+      message,
+    }));
   });
 
   eleventyConfig.addFilter("svgEnLigne", (chemin) =>
