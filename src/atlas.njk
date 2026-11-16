@@ -1,0 +1,63 @@
+---
+layout: base.njk
+title: Atlas des communs du design
+description: Des projets de design libre ou ouvert, avec leur licence, leur financement et le mur qu'ils rencontrent.
+permalink: /atlas/
+---
+<h1>Atlas des communs du design</h1>
+
+<p class="chapeau">Des projets qui ont choisi de partager leur design. Pour chacun : sous quelle licence, qui le paie, et lequel des trois murs il rencontre. Cet atlas est lui-même un commun : vous pouvez y ajouter un cas.</p>
+
+<div class="atlas-filtre" data-atlas-filtre hidden>
+  <p id="titre-filtre">Afficher les cas qui rencontrent :</p>
+  <div class="atlas-filtre__boutons" role="group" aria-labelledby="titre-filtre">
+    <button type="button" class="bouton-secondaire" data-mur="" aria-pressed="true">Tous les murs</button>
+    {%- for cle, nom in atlas.murs %}
+    <button type="button" class="bouton-secondaire" data-mur="{{ cle }}" aria-pressed="false">{{ nom }}</button>
+    {%- endfor %}
+  </div>
+  <p class="atlas-filtre__compte" role="status"></p>
+</div>
+
+<ol class="atlas">
+  {%- for cas in atlas.cas %}
+  <li class="cas" data-murs="{{ cas.murs | join(' ') }}">
+    <h2 class="cas__nom">{{ cas.nom }}</h2>
+    <p class="cas__origine">{{ cas.auteurs }}{% if cas.annee %}, {{ cas.annee }}{% endif %}{% if cas.lieu %}, {{ cas.lieu }}{% endif %}</p>
+    <p>{{ cas.quoi }}</p>
+    <dl class="cas__fiche">
+      <div>
+        <dt>Licence</dt>
+        <dd>
+          {%- if cas.licence.spdx %}<a href="/licences/#licence-{{ cas.licence.spdx }}">{{ cas.licence.nom }}</a>{% else %}{{ cas.licence.nom }}{% endif %}
+          {%- if cas.licence.note %} <span class="cas__note">{{ cas.licence.note }}</span>{% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>Qui paie</dt>
+        <dd>{{ cas.financement }}</dd>
+      </div>
+      <div>
+        <dt>Mur rencontré</dt>
+        <dd>{% for m in cas.murs %}<span class="cas__mur">{{ atlas.murs[m] }}</span>{% endfor %}</dd>
+      </div>
+    </dl>
+    <p class="cas__liens">
+      {%- for partie in collections.parties %}{% if partie.data.ordre == cas.partie %}
+      <a href="{{ partie.url }}">Lire la partie {{ partie.data.ordre }} : {{ partie.data.title }}</a>
+      {%- endif %}{% endfor %}
+      {%- if cas.source %}
+      <a href="{{ cas.source }}">Source : {{ cas.nom }}</a>
+      {%- endif %}
+    </p>
+  </li>
+  {%- endfor %}
+</ol>
+
+<h2>Ajouter un cas</h2>
+
+<p>Vous connaissez un projet qui manque ? Les cas sont rangés dans un seul fichier, <code>src/_data/atlas.json</code>. <a href="{{ site.forge }}/{{ site.depot }}/-/edit/{{ site.branche }}/src/_data/atlas.json">Modifiez-le sur {{ site.nomForge }}</a> en recopiant un cas existant, puis proposez votre modification.</p>
+
+<p>Une règle : ne remplissez la licence et le financement qu'avec ce qu'une source dit vraiment, et donnez cette source. Si vous ne trouvez pas la licence, écrivez « Non précisée ». Un projet qui se dit « open source » sans nommer sa licence, c'est aussi une information.</p>
+
+<script src="/assets/js/atlas.js" defer></script>

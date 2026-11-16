@@ -59,6 +59,32 @@
   --mesure: 38rem;
   --marge: 17rem;
   --gouttiere: clamp(1.25rem, 4vw, 4rem);
+
+  /* Mouvement : des gestes d'atelier, brefs et nets.
+     Une pièce se soulève (ombre pleine, jamais floue), puis s'emboîte. */
+  --duree: 180ms;
+  --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --soulevee: 4px 4px 0 var(--encre);
+}
+
+/* Transitions entre pages : on tourne la planche de la notice.
+   Activées seulement si la personne n'a pas demandé à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Réduction des animations : tout mouvement devient instantané. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 *,
@@ -99,6 +125,23 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
+
+/* Le surligneur : au survol, un lien du texte se surligne comme une annotation.
+   Le soulignement reste : la couleur n'est jamais le seul indice. */
+.texte a:not([class]),
+.nomenclature a:not([class]),
+.pied a {
+  background-image: linear-gradient(var(--surligneur), var(--surligneur));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 100%;
+  transition: background-size var(--duree) var(--courbe);
+}
+.texte a:not([class]):hover,
+.nomenclature a:not([class]):hover,
+.pied a:hover {
+  background-size: 100% 100%;
+}
 :focus-visible {
   outline: 3px solid var(--cobalt);
   outline-offset: 3px;
@@ -130,20 +173,22 @@ h3 {
 }
 h1 {
   font-weight: 900;
-  font-size: clamp(2.4rem, 5.5vw, 4.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.01em;
-  margin-block-end: 1.5rem;
+  font-size: clamp(2.75rem, 6.5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-block-end: 1.75rem;
 }
 h2 {
-  font-weight: 700;
-  font-size: 1.75rem;
-  margin-block: 3rem 1rem;
+  font-weight: 900;
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-block: 3.5rem 1.1rem;
 }
 h3 {
-  font-weight: 500;
-  font-size: 1.25rem;
-  margin-block: 2rem 0.5rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-block: 2.25rem 0.5rem;
 }
 
 p,
@@ -163,16 +208,19 @@ strong {
 .bandeau {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding: 1.25rem var(--gouttiere);
+  padding: 1rem var(--gouttiere);
   border-block-end: 2px solid var(--encre);
   font-family: var(--titre);
+  /* Pendant une transition, le bandeau ne bouge pas : il est commun à toutes les planches. */
+  view-transition-name: bandeau;
 }
 .bandeau__titre {
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
   color: var(--encre);
   text-decoration: none;
 }
@@ -185,6 +233,7 @@ strong {
   list-style: none;
 }
 .bandeau__nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -192,12 +241,22 @@ strong {
   font-weight: 500;
   text-decoration: none;
 }
-.bandeau__nav a:hover,
-.bandeau__nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-decoration-color: var(--cobalt);
-  text-underline-offset: 0.35em;
+/* Le trait de cote : il se trace de gauche à droite sous la rubrique survolée,
+   et reste tracé sous la rubrique où l'on se trouve. */
+.bandeau__nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6px;
+  height: 3px;
+  background: var(--cobalt);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duree) var(--courbe);
+}
+.bandeau__nav a:hover::after,
+.bandeau__nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* Feuille : texte + marge de nomenclature */
@@ -218,8 +277,32 @@ strong {
 }
 
 .chapeau {
-  font-size: 1.3rem;
-  line-height: 1.55;
+  font-size: clamp(1.3rem, 1.9vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* On tourne la planche : la page sortante glisse vers la gauche, la suivante arrive
+   de la droite. Le bandeau et la nomenclature, communs à toutes les planches, restent. */
+.texte {
+  view-transition-name: planche;
+}
+::view-transition-old(planche) {
+  animation: planche-sort 240ms var(--courbe) both;
+}
+::view-transition-new(planche) {
+  animation: planche-entre 320ms var(--courbe) both;
+}
+@keyframes planche-sort {
+  to {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+}
+@keyframes planche-entre {
+  from {
+    opacity: 0;
+    transform: translateX(4rem);
+  }
 }
 
 .texte pre {
@@ -242,6 +325,7 @@ strong {
   position: sticky;
   top: 1.5rem;
   align-self: start;
+  view-transition-name: nomenclature;
   font-family: var(--titre);
   font-size: 0.95rem;
   line-height: 1.4;
@@ -311,8 +395,25 @@ strong {
   text-decoration: none;
   border: 2px solid var(--encre);
 }
-.bouton-modifier:hover {
-  text-decoration: underline;
+/* La pièce qui s'emboîte : au survol, le bouton se soulève de la planche
+   (ombre pleine, comme une pièce posée), au clic il s'enfonce à sa place. */
+.bouton-modifier,
+.bouton-secondaire {
+  transition:
+    transform var(--duree) var(--courbe),
+    box-shadow var(--duree) var(--courbe),
+    background-color var(--duree) var(--courbe);
+}
+.bouton-modifier:hover,
+.bouton-secondaire:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--soulevee);
+}
+.bouton-modifier:active,
+.bouton-secondaire:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 var(--encre);
+  transition-duration: 60ms;
 }
 .bouton-modifier svg {
   width: 1.15rem;
@@ -522,6 +623,96 @@ strong {
   font-size: 0.95rem;
 }
 
+/* Atlas des communs du design */
+.atlas-filtre {
+  margin-block: 1.5rem 2rem;
+}
+.atlas-filtre[hidden] {
+  display: none;
+}
+.atlas-filtre p {
+  margin-block-end: 0.5rem;
+  font-family: var(--titre);
+  font-weight: 500;
+}
+.atlas-filtre__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.atlas-filtre [aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--papier);
+}
+.atlas-filtre__compte {
+  margin-block-start: 0.75rem;
+}
+.atlas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cas {
+  padding-block: 1.5rem;
+  border-block-start: 2px solid var(--encre);
+}
+.cas[hidden] {
+  display: none;
+}
+.cas__nom {
+  margin: 0;
+}
+.cas__origine {
+  margin-block: 0.25rem 0.75rem;
+  font-family: var(--titre);
+  font-size: 0.95rem;
+}
+.cas__fiche {
+  margin: 1rem 0;
+}
+.cas__fiche > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--trait);
+}
+.cas__fiche dt {
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.cas__fiche dd {
+  margin: 0;
+}
+.cas__note {
+  display: block;
+  font-size: 0.95rem;
+}
+.cas__mur {
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  padding: 0 0.5rem;
+  font-family: var(--titre);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--encre);
+}
+.cas__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.cas__liens a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+@media (max-width: 30rem) {
+  .cas__fiche > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Sur un écran peu haut, la nomenclature dépasserait la fenêtre : elle défile avec le texte. */
 @media (max-height: 50rem) {
   .nomenclature {
@@ -585,15 +776,31 @@ strong {
 
 /* Pied */
 
+/* Le pied ferme la planche : un aplat d'encre, commun à toutes les pages. */
 .pied {
-  padding: 2rem var(--gouttiere);
-  border-block-start: 2px solid var(--encre);
+  padding: 3rem var(--gouttiere) 3.5rem;
+  background: var(--encre);
+  color: var(--papier);
   font-family: var(--titre);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  view-transition-name: pied;
 }
 .pied p {
   max-width: 60rem;
-  margin-block-end: 0.4rem;
+  margin-block-end: 0.5rem;
+}
+.pied a {
+  color: var(--surligneur);
+  transition:
+    background-size var(--duree) var(--courbe),
+    color var(--duree) var(--courbe);
+}
+/* Surligné, le lien passe à l'encre pour rester lisible sur le jaune. */
+.pied a:hover {
+  color: var(--encre);
+}
+.pied :focus-visible {
+  outline-color: var(--surligneur);
 }
 
 /* Accueil : la planche de montage */

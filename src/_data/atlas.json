@@ -1,0 +1,124 @@
+{
+  "murs": {
+    "argent": "L'argent",
+    "technique": "La technique",
+    "ia": "L'IA"
+  },
+  "cas": [
+    {
+      "nom": "Autoprogettazione",
+      "auteurs": "Enzo Mari",
+      "annee": 1974,
+      "lieu": "Italie",
+      "quoi": "Un manuel de plans de meubles à construire soi-même, avec des planches brutes et des clous.",
+      "licence": { "nom": "Aucune : les licences libres n'existaient pas encore", "note": "Mari envoyait les plans à qui les demandait, contre les seuls frais de port." },
+      "financement": "Le manuel a été réédité par Corraini. En 2010, l'éditeur Artek a mis en production la chaise Sedia 1, vendue en kit.",
+      "murs": ["argent"],
+      "partie": 1,
+      "source": "https://www.designboom.com/design/enzo-mari-autoprogettazione-for-artek/"
+    },
+    {
+      "nom": "Velvetyne",
+      "auteurs": "Velvetyne Type Foundry",
+      "annee": 2010,
+      "lieu": "France",
+      "quoi": "Une fonderie de polices libres, dont Lineal, utilisée sur ce site.",
+      "licence": { "nom": "SIL Open Font License 1.1", "spdx": "OFL-1.1" },
+      "financement": "Une association à but non lucratif, portée par des bénévoles, qui collecte des dons.",
+      "murs": ["argent"],
+      "partie": 3,
+      "source": "https://www.helloasso.com/associations/velvetyne-type-foundry/formulaires/1"
+    },
+    {
+      "nom": "Poly Haven",
+      "auteurs": "Poly Haven",
+      "lieu": "International",
+      "quoi": "Une bibliothèque de modèles 3D, de textures et d'environnements HDRI.",
+      "licence": { "nom": "CC0 (domaine public)" },
+      "financement": "Des abonnements Patreon. Les ressources les plus coûteuses sont d'abord réservées aux abonnés, puis libérées pour tous quand un nombre d'abonnés est atteint.",
+      "murs": ["argent"],
+      "partie": 3,
+      "source": "https://polyhaven.com/vaults"
+    },
+    {
+      "nom": "Lucide",
+      "auteurs": "Communauté Lucide",
+      "lieu": "International",
+      "quoi": "Une bibliothèque d'icônes, utilisée sur ce site.",
+      "licence": { "nom": "Licence ISC", "spdx": "ISC" },
+      "financement": "Des dons sur Open Collective : un budget annuel estimé d'environ 2 500 € (novembre 2026), pour des icônes utilisées dans d'innombrables produits.",
+      "murs": ["argent"],
+      "partie": 3,
+      "source": "https://opencollective.com/lucide-icons"
+    },
+    {
+      "nom": "Google Fonts",
+      "auteurs": "Google et de nombreux dessinateurs de caractères",
+      "annee": 2010,
+      "lieu": "International",
+      "quoi": "Un catalogue de polices libres, servi gratuitement à un très grand nombre de sites.",
+      "licence": { "nom": "SIL Open Font License 1.1, pour la plupart des polices", "spdx": "OFL-1.1" },
+      "financement": "Google héberge et diffuse le catalogue. Un commun financé par l'une des plus grandes entreprises du numérique : la partie 3 explique pourquoi une telle entreprise peut avoir intérêt à entretenir un commun plutôt qu'à le fermer.",
+      "murs": ["argent"],
+      "partie": 3,
+      "source": "https://github.com/google/fonts"
+    },
+    {
+      "nom": "WikiHouse",
+      "auteurs": "Open Systems Lab",
+      "annee": 2011,
+      "lieu": "Royaume-Uni",
+      "quoi": "Un système de construction de maisons en panneaux de bois, découpés par une machine à commande numérique puis assemblés à la main.",
+      "licence": { "nom": "Non précisée", "note": "Le site se dit « open source », mais nos sources ne nomment pas de licence." },
+      "financement": "Porté depuis 2018 par Open Systems Lab, un organisme à but non lucratif, avec des projets financés par des fonds publics d'innovation.",
+      "murs": ["technique"],
+      "partie": 2,
+      "source": "https://wikihouse.cc/mission"
+    },
+    {
+      "nom": "OpenStructures",
+      "auteurs": "Thomas Lommée",
+      "lieu": "Belgique",
+      "quoi": "Un système de construction modulaire où chacun conçoit pour chacun, à partir d'une grille commune de 4 × 4 cm.",
+      "licence": { "nom": "Non précisée", "note": "Le projet se dit « open source », mais nos sources ne nomment pas de licence." },
+      "financement": "Présenté pour la première fois au centre d'art Z33 ; nos sources ne disent pas comment il est financé.",
+      "murs": ["technique"],
+      "partie": 1,
+      "source": "https://en.wikipedia.org/wiki/OpenStructures"
+    },
+    {
+      "nom": "Penpot",
+      "auteurs": "Kaleidos",
+      "lieu": "Espagne",
+      "quoi": "Un logiciel libre de design d'interfaces et de prototypage, alternative à Figma.",
+      "licence": { "nom": "Mozilla Public License 2.0" },
+      "financement": "Porté par l'entreprise Kaleidos, qui publie aussi les illustrations CocoMaterial.",
+      "murs": ["technique"],
+      "partie": 2,
+      "source": "https://github.com/penpot/penpot"
+    },
+    {
+      "nom": "CocoMaterial",
+      "auteurs": "Esther Moreno, Kaleidos",
+      "lieu": "Espagne",
+      "quoi": "Des illustrations inclusives, utilisées sur ce site.",
+      "licence": { "nom": "Conditions propres à CocoMaterial", "spdx": "LicenseRef-CocoMaterial" },
+      "financement": "Publiées par l'entreprise Kaleidos.",
+      "murs": ["ia"],
+      "partie": 4,
+      "source": "https://www.kaleidos.net/blog/cocomaterial-open-source-illustrations-library"
+    },
+    {
+      "nom": "OpenFisca",
+      "auteurs": "Centre d'analyse stratégique, puis Etalab et une communauté de contributeurs",
+      "annee": 2011,
+      "lieu": "France",
+      "quoi": "Un moteur qui traduit la législation fiscale et sociale en code, pour calculer impôts et aides.",
+      "licence": { "nom": "GNU AGPL 3.0" },
+      "financement": "Né dans une administration publique ; Etalab, la mission de l'État pour les données ouvertes, y contribue depuis 2014.",
+      "murs": ["technique", "ia"],
+      "partie": 4,
+      "source": "https://www.digitalpublicgoods.net/r/openfisca"
+    }
+  ]
+}

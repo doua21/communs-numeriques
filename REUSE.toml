@@ -49,3 +49,16 @@ SPDX-License-Identifier = "ISC"
 path = "src/assets/illustrations/*.svg"
 SPDX-FileCopyrightText = "Esther Moreno, Kaleidos <https://cocomaterial.com>"
 SPDX-License-Identifier = "LicenseRef-CocoMaterial"
+
+# Fichiers de données qui contiennent du texte rédigé, et non du code :
+# ils suivent la licence des textes, malgré l'annotation MIT de src/_data/**.
+[[annotations]]
+path = [
+  "src/_data/atlas.json",
+  "src/_data/couts.json",
+  "src/_data/licencesClaires.json",
+  "src/_data/robotsIA.json",
+  "src/_data/verbatims.json",
+]
+SPDX-FileCopyrightText = "2026 Le groupe d'enquête design-communs, CY école de design"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
