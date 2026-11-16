@@ -1,0 +1,78 @@
+---
+layout: base.njk
+title: Ce que coûte ce site
+description: "Ce site ne nous coûte rien. Il n'est pas gratuit pour autant : voici qui paie, et comment."
+permalink: /couts/
+---
+<h1>Ce que coûte ce site</h1>
+
+<p class="chapeau">Ce site ne nous coûte rien. Il n'est pas gratuit pour autant. La <a href="/analyse/financer/">partie 3</a> le dit : la gratuité totale n'existe pas. Voici nos comptes, pour le vérifier sur nous-mêmes.</p>
+
+<h2>Ce que nous payons</h2>
+
+<table class="registre comptes">
+  <thead>
+    <tr>
+      <th scope="col">Poste</th>
+      <th scope="col">Détail</th>
+      <th scope="col" class="comptes__montant">Montant</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%- for d in couts.depenses %}
+    <tr>
+      <td>{{ d.poste }}</td>
+      <td>{{ d.detail }}</td>
+      <td class="comptes__montant">{{ d.montant | euros }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">Total</th>
+      <td class="comptes__montant">{{ couts.depenses | sum("montant") | euros }}</td>
+    </tr>
+  </tfoot>
+</table>
+
+<h2>Ce que ça coûte quand même : notre travail</h2>
+
+{%- if activite %}
+<p>{% if activite.debut == activite.fin %}Le {{ activite.debut }}{% else %}Du {{ activite.debut }} au {{ activite.fin }}{% endif %}, {{ activite.personnes }} personne{% if activite.personnes > 1 %}s ont{% else %} a{% endif %} enregistré {{ activite.versions }} version{% if activite.versions > 1 %}s{% endif %} de ce site. Ces chiffres sont lus dans l'historique du dépôt à chaque publication. Ils ne comptent pas le temps passé à lire, à mener les entretiens ou à discuter.</p>
+{%- endif %}
+
+{%- if couts.travail.heures %}
+<p class="comptes__valorisation">{{ couts.travail.heures }} heures de travail. Payées au SMIC ({{ couts.travail.smicHoraireBrut | euros }} brut de l'heure en 2026), elles vaudraient <strong>{{ (couts.travail.heures * couts.travail.smicHoraireBrut) | euros }}</strong>.</p>
+<p>Ce montant, personne ne l'a versé : c'est la part du site que nous avons offerte.</p>
+{%- else %}
+<div class="chantier">
+<p>À compléter par le groupe : le nombre d'heures passées sur l'enquête et le site, dans <code>src/_data/couts.json</code> (champ <code>heures</code>). La page calculera ce que ce travail vaudrait payé au SMIC (<a href="{{ couts.travail.sourceSmic }}">{{ couts.travail.smicHoraireBrut | euros }} brut de l'heure en 2026</a>).</p>
+</div>
+{%- endif %}
+
+<h2>Qui paie à notre place</h2>
+
+<p>Chaque ressource gratuite de ce site est financée par quelqu'un d'autre. Situation constatée en {{ couts.constate }}.</p>
+
+<dl class="payeurs">
+  {%- for p in couts.payeurs %}
+  <div class="payeur">
+    <dt>{{ p.qui }} <span class="payeur__pour">pour {{ p.pourQuoi }}</span></dt>
+    <dd>
+      <p>{{ p.modele }}</p>
+      {%- if p.contrepartie %}
+      <p class="payeur__contrepartie">{{ p.contrepartie }}</p>
+      {%- endif %}
+      {%- if p.source %}
+      <p class="payeur__source"><a href="{{ p.source }}">Source : {{ p.qui }}</a></p>
+      {%- endif %}
+    </dd>
+  </div>
+  {%- endfor %}
+</dl>
+
+<h2>Si l'un d'eux arrête de payer</h2>
+
+<p>Une offre gratuite peut changer ou disparaître : c'est la décision de l'entreprise qui la finance, pas la nôtre. Ce site s'y prépare de deux façons. Il n'utilise que des formats ouverts (Markdown, HTML, CSS), lisibles sans logiciel particulier. Et tout ce qui le compose est sous licence libre : si GitLab change ses conditions, le site peut déménager sur une forge associative comme Codeberg ou Framagit sans rien réécrire.</p>
+
+<p>C'est la seule garantie qu'un commun peut se donner face à ses financeurs : pouvoir partir.</p>

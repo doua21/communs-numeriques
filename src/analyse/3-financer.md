@@ -32,3 +32,7 @@ Kubernetes est gratuit, et Google continue d'en financer une large part du déve
 Quand un commun numérique n'est pas protégé par une licence exigeante, comme l'AGPL, qui oblige à partager aussi les versions modifiées utilisées en ligne, la valeur financière qu'il produit finit chez ceux qui contrôlent l'infrastructure d'hébergement ou de distribution.
 
 Avec l'intelligence artificielle, cette captation change de nature. Les entreprises ne se contentent plus de vendre l'infrastructure autour du design libre : elles s'en servent pour collecter directement les créations libres (illustrations, modèles 3D, typographies) et entraîner leurs propres modèles.
+
+### Et ce site ?
+
+Il ne nous coûte rien, mais il n'est pas gratuit : une entreprise l'héberge, des associations et des bénévoles ont dessiné ses polices et ses icônes. Nos comptes sont sur la page [Ce que coûte ce site](/couts/).

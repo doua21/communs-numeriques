@@ -1,0 +1,52 @@
+{
+  "constate": "novembre 2026",
+  "depenses": [
+    { "poste": "Hébergement et publication", "montant": 0, "detail": "GitLab Pages, offre gratuite de gitlab.com" },
+    { "poste": "Nom de domaine", "montant": 0, "detail": "aucun : le site utilise une adresse fournie par GitLab" },
+    { "poste": "Polices, icônes, illustrations", "montant": 0, "detail": "ressources libres, voir le colophon" },
+    { "poste": "Logiciels", "montant": 0, "detail": "Eleventy, Git, Node.js : logiciels libres" }
+  ],
+  "travail": {
+    "heures": null,
+    "smicHoraireBrut": 12.02,
+    "sourceSmic": "https://www.info.gouv.fr/actualite/le-smic-revalorise-au-1er-janvier-2026"
+  },
+  "payeurs": [
+    {
+      "qui": "GitLab",
+      "pourQuoi": "l'hébergement du dépôt et du site",
+      "modele": "GitLab Inc. est une entreprise commerciale. Son offre gratuite (400 minutes de calcul par mois pour construire et publier les sites) est financée par ses clients payants, à qui elle réserve une partie des fonctions : c'est le modèle « open core ».",
+      "contrepartie": "Pour utiliser ces minutes gratuites, un compte récent peut devoir vérifier son identité par téléphone ou par carte bancaire : GitLab limite ainsi les abus de son offre gratuite. La gratuité se paie aussi en données personnelles.",
+      "source": "https://about.gitlab.com/pricing/"
+    },
+    {
+      "qui": "Velvetyne",
+      "pourQuoi": "la police Lineal",
+      "modele": "Une association à but non lucratif, portée par l'énergie bénévole de ses membres. Elle collecte des dons pour financer de nouvelles polices libres et enrichir celles qui existent.",
+      "source": "https://www.helloasso.com/associations/velvetyne-type-foundry/formulaires/1"
+    },
+    {
+      "qui": "Lucide",
+      "pourQuoi": "les icônes",
+      "modele": "Un projet communautaire, utilisé dans d'innombrables sites et applications. Son budget annuel estimé, financé par des dons sur Open Collective, est d'environ 2 500 €.",
+      "source": "https://opencollective.com/lucide-icons"
+    },
+    {
+      "qui": "Kaleidos",
+      "pourQuoi": "les illustrations CocoMaterial",
+      "modele": "Les illustrations sont dessinées par Esther Moreno et publiées par Kaleidos, une entreprise de développement logiciel.",
+      "source": "https://www.kaleidos.net/blog/cocomaterial-open-source-illustrations-library"
+    },
+    {
+      "qui": "Font Awesome",
+      "pourQuoi": "Eleventy, le logiciel qui génère le site",
+      "modele": "Eleventy a été créé par un développeur indépendant, Zach Leatherman. Depuis 2024, il est soutenu par l'entreprise Font Awesome. En mars 2026, il a été renommé Build Awesome, avec une version « Pro » payante annoncée, qui ne sera pas nécessaire pour l'utiliser.",
+      "source": "https://www.11ty.dev/blog/build-awesome/"
+    },
+    {
+      "qui": "CY école de design",
+      "pourQuoi": "le cadre de ce travail",
+      "modele": "Le site est réalisé dans le cadre d'un cours : le temps des enseignants et les locaux sont financés par l'école."
+    }
+  ]
+}

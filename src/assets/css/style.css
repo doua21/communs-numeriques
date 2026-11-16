@@ -475,6 +475,53 @@ strong {
   padding-block: 0.2rem;
 }
 
+/* Ce que coûte ce site */
+.comptes__montant {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.comptes tfoot th,
+.comptes tfoot td {
+  font-family: var(--titre);
+  font-weight: 700;
+  border-block-start: 2px solid var(--encre);
+}
+.comptes__valorisation {
+  font-size: 1.25rem;
+}
+.payeurs {
+  margin: 1.5rem 0;
+}
+.payeur {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--trait);
+}
+.payeur dt {
+  font-family: var(--titre);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.payeur__pour {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.payeur dd {
+  margin: 0.4rem 0 0;
+}
+.payeur dd p {
+  margin-block-end: 0.5rem;
+}
+.payeur__contrepartie {
+  padding: 0.5rem 0.75rem;
+  background: var(--surligneur);
+}
+.payeur__source a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  font-size: 0.95rem;
+}
+
 /* Sur un écran peu haut, la nomenclature dépasserait la fenêtre : elle défile avec le texte. */
 @media (max-height: 50rem) {
   .nomenclature {
@@ -815,5 +862,19 @@ strong {
   .registre tr {
     padding-block: 0.75rem;
     border-block-start: 1px solid var(--trait);
+  }
+  .comptes__montant {
+    text-align: left;
+  }
+  /* Le total reste sur une ligne : libellé à gauche, montant à droite. */
+  .comptes tfoot tr {
+    display: flex;
+    justify-content: space-between;
+    border-block-start: 2px solid var(--encre);
+  }
+  .comptes tfoot th,
+  .comptes tfoot td {
+    border: 0;
+    padding: 0;
   }
 }

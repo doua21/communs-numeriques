@@ -40,6 +40,11 @@ export default function (eleventyConfig) {
   // cite alors le fichier source sur la forge). Fournie par la publication via URL_SITE.
   eleventyConfig.addGlobalData("urlSite", (process.env.URL_SITE || "").replace(/\/$/, ""));
 
+  // 1234.5 → « 1 234,50 € »
+  eleventyConfig.addFilter("euros", (montant) =>
+    new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(montant),
+  );
+
   // Licences déclarées dans REUSE.toml mais pas encore expliquées dans licencesClaires.json.
   eleventyConfig.addFilter("licencesSansResume", (ressources, expliquees) => {
     const ids = new Set(expliquees.map((l) => l.id));
