@@ -1,0 +1,17 @@
+{
+  "name": "design-communs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site de restitution d'une enquête sur l'open design, publié lui-même comme un commun numérique.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "licences": "uvx reuse lint"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "smol-toml": "^1.9.1"
+  }
+}

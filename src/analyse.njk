@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Analyse
+description: Les quatre parties de l'analyse, dans l'ordre de lecture.
+permalink: /analyse/
+---
+<h1>Analyse</h1>
+
+<p class="chapeau">L'enquête se lit en quatre temps : définir le commun, démasquer le faux libre, comprendre qui paie, puis mesurer ce que l'IA change.</p>
+
+<ol class="sommaire">
+  {%- for partie in collections.parties %}
+  <li>
+    <a href="{{ partie.url }}">{{ partie.data.title }}</a>
+    <p>{{ partie.data.description }}</p>
+  </li>
+  {%- endfor %}
+</ol>
+
+<p>Pour conclure : <a href="/ouvertures/">les ouvertures</a>.</p>

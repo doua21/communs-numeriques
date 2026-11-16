@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: Colophon
+description: L'origine et la licence de chaque fichier du site.
+permalink: /colophon/
+---
+<h1>Colophon</h1>
+
+<p class="chapeau">L'origine et la licence de chaque fichier de ce site. Ce registre est généré à partir du fichier <code>REUSE.toml</code> du dépôt : il ne peut pas dire autre chose que ce que le dépôt déclare.</p>
+
+<table class="registre">
+  <thead>
+    <tr>
+      <th scope="col">Fichiers</th>
+      <th scope="col">Auteurs</th>
+      <th scope="col">Licence</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%- for r in ressources.slice().reverse() %}
+    <tr>
+      <td>{% for c in r.chemins %}<code>{{ c | escape | replace("/", "/<wbr>") | safe }}</code>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+      <td>
+        {%- for a in r.auteurs %}
+        {%- set auteur = a | auteur %}
+        {% if auteur.url %}<a href="{{ auteur.url }}">{{ auteur.nom }}</a>{% else %}{{ auteur.nom }}{% endif %}{% if not loop.last %}<br>{% endif %}
+        {%- endfor %}
+      </td>
+      <td><a href="/licences/{{ r.licence }}.txt">{{ licences[r.licence] or r.licence }}</a></td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+
+<p>Les lignes du haut l'emportent sur celles du bas : un fichier relève de la première ligne qui le désigne. La dernière ligne couvre tout le reste.</p>
+
+<h2>Une licence qui n'en est pas tout à fait une</h2>
+
+<p>Les illustrations de CocoMaterial sont souvent présentées comme libres de droits. Leur autrice autorise tout usage, y compris commercial, sans obligation de la citer, mais demande qu'on ne les rassemble pas pour reproduire son service. Cette réserve les distingue d'une œuvre versée au domaine public. Nous l'avons transcrite telle quelle dans <a href="/licences/LicenseRef-CocoMaterial.txt">un fichier de licence à part</a>. Même un commun exemplaire pose ses propres conditions.</p>
+
+<h2>Outils</h2>
+
+<p>Le site est généré par <a href="https://www.11ty.dev">Eleventy</a> (licence MIT) et hébergé sur <a href="https://gitlab.com">GitLab</a>. Ce choix est un compromis, et nous le documentons : le logiciel GitLab est libre dans sa version communautaire, mais gitlab.com est exploité par une entreprise cotée, qui réserve une partie des fonctions à ses offres payantes (modèle dit « open core »). Une forge associative comme Codeberg ou Framagit aurait été plus cohérente avec notre sujet. Comme le site n'utilise que des formats ouverts, il peut y déménager sans rien réécrire. Les licences sont déclarées selon la spécification <a href="https://reuse.software">REUSE</a> de la Free Software Foundation Europe.</p>

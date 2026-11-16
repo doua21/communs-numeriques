@@ -1,0 +1,40 @@
+---
+layout: base.njk
+title: Verbatims
+description: Les paroles des personnes interrogées pendant l'enquête.
+permalink: /verbatims/
+---
+<h1>Verbatims</h1>
+
+<p class="chapeau">Ce que nous ont dit les designers et les membres des communautés du libre interrogés pendant l'enquête.</p>
+
+{%- if verbatims.length %}
+  {%- for partie in collections.parties %}
+  {%- set cites = verbatims | dePartie(partie.data.ordre) %}
+  {%- if cites.length %}
+  <h2><a href="{{ partie.url }}">{{ partie.data.title }}</a></h2>
+    {%- for v in cites %}
+    <figure class="verbatim">
+      <blockquote><p>{{ v.citation }}</p></blockquote>
+      <figcaption>{{ v.qui }}</figcaption>
+    </figure>
+    {%- endfor %}
+  {%- endif %}
+  {%- endfor %}
+{%- else %}
+<div class="chantier">
+  <p>Aucun verbatim n'est encore publié. Les entretiens sont en cours de transcription.</p>
+</div>
+{%- endif %}
+
+<h2>Ajouter un verbatim</h2>
+
+<p>Les verbatims sont rangés dans le fichier <code>src/_data/verbatims.json</code>. Chaque entrée indique la citation, la personne (anonymisée si elle le souhaite) et la partie de l'analyse qu'elle éclaire :</p>
+
+<pre><code>{
+  "citation": "Le texte exact, entre guillemets dans l'entretien.",
+  "qui": "Designer typographe, membre d'une fonderie libre",
+  "partie": 2
+}</code></pre>
+
+<p>Avant de publier une citation, vérifiez que la personne a accepté sa diffusion sous licence {{ site.licenceContenu }}, comme le reste du site.</p>

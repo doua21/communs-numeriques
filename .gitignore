@@ -1,0 +1,14 @@
+# Dépendances et site généré
+node_modules/
+_site/
+
+# Notes de travail du groupe, non publiées
+*.pdf
+
+# Outillage local
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
+.env
+.env.local

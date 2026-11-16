@@ -1,0 +1,10 @@
+{
+  "titre": "Le design en commun",
+  "sousTitre": "Enquête sur l'open design, publiée comme un commun",
+  "forge": "https://gitlab.com",
+  "nomForge": "GitLab",
+  "depot": "Morganic07/design-communs",
+  "branche": "main",
+  "licenceContenu": "CC BY-SA 4.0",
+  "licenceCode": "MIT"
+}

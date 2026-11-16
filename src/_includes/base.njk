@@ -1,0 +1,72 @@
+{%- set lienModifier = site.forge + "/" + site.depot + "/-/edit/" + site.branche + "/" + (page.inputPath | cheminDepot) -%}
+{%- set pieces = [
+  { libelle: "Texte de cette page", chemin: page.inputPath },
+  { libelle: "Titres : police Lineal", chemin: "src/assets/fonts/Lineal-Black.woff2" },
+  { libelle: "Texte courant : police Ortica", chemin: "src/assets/fonts/OrticaLinear-Regular.woff2" },
+  { libelle: "Icônes : Lucide", chemin: "src/assets/icons/pencil.svg" }
+] | avecIllustrations(illustrations) -%}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.titre }}</title>
+  <meta name="description" content="{{ description or site.sousTitre }}">
+  <link rel="preload" href="/assets/fonts/Lineal-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/OrticaLinear-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="{{ classePage or 'page' }}">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="bandeau">
+    <a class="bandeau__titre" href="/">{{ site.titre }}</a>
+    <nav class="bandeau__nav" aria-label="Navigation principale">
+      <ul>
+        {%- for lien in [
+          { url: "/analyse/", texte: "Analyse" },
+          { url: "/verbatims/", texte: "Verbatims" },
+          { url: "/contribuer/", texte: "Contribuer" },
+          { url: "/colophon/", texte: "Colophon" }
+        ] %}
+        <li><a href="{{ lien.url }}"{% if page.url.startsWith(lien.url) %} aria-current="page"{% endif %}>{{ lien.texte }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <div class="feuille">
+    <main id="contenu" class="texte">
+      {{ content | safe }}
+    </main>
+
+    <aside class="nomenclature" aria-labelledby="titre-nomenclature">
+      <h2 id="titre-nomenclature">Nomenclature</h2>
+      <p class="nomenclature__intro">Les pièces de cette page, et ce que chacune vous autorise.</p>
+      <ol class="nomenclature__liste">
+        {%- for piece in pieces %}
+        {%- set annotation = piece.chemin | annotationPour(ressources) %}
+        <li>
+          <span class="nomenclature__libelle">{{ piece.libelle }}</span>
+          {%- if annotation %}
+          <span class="nomenclature__licence"><a href="/licences/{{ annotation.licence }}.txt">{{ licences[annotation.licence] or annotation.licence }}</a></span>
+          {%- else %}
+          <span class="nomenclature__licence nomenclature__licence--manque">Licence non déclarée dans REUSE.toml</span>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+      <a class="bouton-modifier" href="{{ lienModifier }}">
+        {{ "src/assets/icons/pencil.svg" | svgEnLigne | safe }}
+        <span>Modifier cette page</span>
+      </a>
+      <p class="nomenclature__note">Il faut un compte {{ site.nomForge }}. <a href="/contribuer/">Pourquoi, et comment faire sans</a>.</p>
+    </aside>
+  </div>
+
+  <footer class="pied">
+    <p>Textes sous {{ site.licenceContenu }}, code sous licence {{ site.licenceCode }}. Polices, icônes et illustrations : voir le <a href="/colophon/">colophon</a>.</p>
+    <p><a href="{{ site.forge }}/{{ site.depot }}">Sources du site sur {{ site.nomForge }}</a></p>
+  </footer>
+</body>
+</html>

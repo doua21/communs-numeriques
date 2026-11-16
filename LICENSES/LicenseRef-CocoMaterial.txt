@@ -1,0 +1,28 @@
+Conditions d'utilisation des illustrations CocoMaterial (https://cocomaterial.com)
+
+CocoMaterial ne publie pas ses illustrations sous une licence standard
+identifiée par un code SPDX. Son autrice, Esther Moreno (Kaleidos), les
+présente ainsi dans le billet de lancement du projet
+(https://www.kaleidos.net/blog/cocomaterial-open-source-illustrations-library) :
+
+  « Coco Material illustrations are under an open license. »
+
+  « You can use them for whatever you want, including commercial uses,
+  without asking my permission. »
+
+  « You don't have to credit me, but if you do, a kitten drawing will
+  purr lovingly. »
+
+  « All I ask is that Coco Material illustrations are not compiled to
+  replicate the service I offer. »
+
+Ce que cela permet : usage libre, y compris commercial, sans autorisation
+préalable et sans obligation de citer l'autrice.
+
+Ce que cela interdit : rassembler les illustrations pour reproduire le
+service CocoMaterial. Cette réserve distingue ces conditions d'une
+dédicace au domaine public de type CC0.
+
+Ce fichier résume les conditions telles qu'elles sont énoncées par
+l'autrice. Le texte de référence reste celui de la page de licence du
+site cocomaterial.com, à consulter avant toute réutilisation.

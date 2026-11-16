@@ -1,0 +1,602 @@
+/* Le design en commun : feuille de style
+   Direction : une notice de montage. Chaque page déclare ses pièces
+   (nomenclature) et la licence qui permet de les réutiliser. */
+
+@font-face {
+  font-family: "Lineal";
+  src: url("../fonts/Lineal-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lineal";
+  src: url("../fonts/Lineal-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lineal";
+  src: url("../fonts/Lineal-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lineal";
+  src: url("../fonts/Lineal-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ortica";
+  src: url("../fonts/OrticaLinear-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ortica";
+  src: url("../fonts/OrticaLinear-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ortica";
+  src: url("../fonts/OrticaLinear-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --papier: #f3f5f7;
+  --quadrillage: #dfe4ec;
+  --encre: #14183a;
+  --cobalt: #2a3ed0;
+  --surligneur: #ffe04a;
+  --trait: #a9b2c7;
+
+  --titre: "Lineal", "Futura", "Century Gothic", sans-serif;
+  --texte: "Ortica", Georgia, serif;
+
+  --mesure: 38rem;
+  --marge: 17rem;
+  --gouttiere: clamp(1.25rem, 4vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-kerning: normal;
+  hanging-punctuation: first;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Liens et focus */
+
+a {
+  color: var(--cobalt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--surligneur);
+  color: var(--encre);
+  font-family: var(--titre);
+  z-index: 10;
+}
+.evitement:focus {
+  top: 1rem;
+}
+
+/* Titres */
+
+h1,
+h2,
+h3 {
+  font-family: var(--titre);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin-block-end: 1.5rem;
+}
+h2 {
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-block: 3rem 1rem;
+}
+h3 {
+  font-weight: 500;
+  font-size: 1.25rem;
+  margin-block: 2rem 0.5rem;
+}
+
+p,
+ul,
+ol,
+blockquote,
+dl {
+  margin-block: 0 1.1em;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* Bandeau */
+
+.bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem var(--gouttiere);
+  border-block-end: 2px solid var(--encre);
+  font-family: var(--titre);
+}
+.bandeau__titre {
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--encre);
+  text-decoration: none;
+}
+.bandeau__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bandeau__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--encre);
+  font-weight: 500;
+  text-decoration: none;
+}
+.bandeau__nav a:hover,
+.bandeau__nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--cobalt);
+  text-underline-offset: 0.35em;
+}
+
+/* Feuille : texte + marge de nomenclature */
+
+.feuille {
+  display: grid;
+  grid-template-columns: minmax(0, var(--mesure)) var(--marge);
+  justify-content: center;
+  gap: var(--gouttiere);
+  padding: 3rem var(--gouttiere) 5rem;
+}
+
+.texte > :first-child {
+  margin-block-start: 0;
+}
+.texte li + li {
+  margin-block-start: 0.35em;
+}
+
+.chapeau {
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.texte pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--quadrillage);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.texte blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 6px solid var(--encre);
+}
+
+/* Nomenclature */
+
+.nomenclature {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  font-family: var(--titre);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.nomenclature h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+.nomenclature__intro {
+  color: var(--encre);
+  margin-block-end: 1rem;
+}
+.nomenclature__liste {
+  counter-reset: piece;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.nomenclature__liste li {
+  counter-increment: piece;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  column-gap: 0.6rem;
+  padding-block: 0.6rem;
+  border-block-start: 1px solid var(--trait);
+}
+.nomenclature__liste li::before {
+  content: counter(piece);
+  grid-row: span 2;
+}
+.nomenclature__liste li::before,
+.repere {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--cobalt);
+  border-radius: 50%;
+  color: var(--cobalt);
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  background: var(--papier);
+}
+.nomenclature__libelle {
+  font-weight: 500;
+}
+/* Liens isolés dans une liste : une cible d'au moins 24 px de haut. */
+.nomenclature__licence a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+.nomenclature__licence--manque {
+  color: #a3261b;
+}
+
+.bouton-modifier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--surligneur);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--encre);
+}
+.bouton-modifier:hover {
+  text-decoration: underline;
+}
+.bouton-modifier svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.nomenclature__note {
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Pied */
+
+.pied {
+  padding: 2rem var(--gouttiere);
+  border-block-start: 2px solid var(--encre);
+  font-family: var(--titre);
+  font-size: 0.9rem;
+}
+.pied p {
+  max-width: 60rem;
+  margin-block-end: 0.4rem;
+}
+
+/* Accueil : la planche de montage */
+
+.planche {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 12rem);
+  gap: 1.5rem 2rem;
+  align-items: end;
+  margin-block-end: 3rem;
+  padding: 2rem;
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  border: 2px solid var(--encre);
+}
+.planche h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+}
+.planche__illustration {
+  position: relative;
+  margin: 0;
+}
+/* Le repère ne passe jamais seul à la ligne. */
+.insecable {
+  white-space: nowrap;
+}
+.planche__illustration img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.planche .chapeau {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 34rem;
+}
+/* Les repères renvoient au numéro de la pièce dans la nomenclature.
+   Posés en fin de texte comme un appel de note, reliés par un trait de cote. */
+.repere {
+  position: relative;
+  margin-inline-start: 1.75rem;
+  vertical-align: 0.35em;
+  letter-spacing: 0;
+}
+.repere::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 1.4rem;
+  height: 2px;
+  background: var(--cobalt);
+  transform-origin: right center;
+}
+.repere--coin {
+  position: absolute;
+  top: -0.5rem;
+  left: -0.5rem;
+  margin: 0;
+}
+.repere--coin::before {
+  display: none;
+}
+
+/* Un seul mouvement : les traits de cote se tracent au chargement. */
+@media (prefers-reduced-motion: no-preference) {
+  .planche .repere::before {
+    animation: trace 700ms ease-out 200ms both;
+  }
+}
+@keyframes trace {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Les trois murs : séparés par de vrais murs. */
+
+.murs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  border-block: 2px solid var(--encre);
+}
+.murs li {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+.murs li + li {
+  border-inline-start: 8px solid var(--encre);
+}
+.murs img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-block-end: 0.75rem;
+}
+.murs h3 {
+  margin-block-start: 0;
+}
+.murs p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Sommaire : les parties se lisent dans l'ordre. */
+
+.sommaire {
+  counter-reset: partie;
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+.sommaire li {
+  counter-increment: partie;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1rem;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--trait);
+}
+.sommaire li::before {
+  content: counter(partie);
+  grid-row: span 2;
+  font-family: var(--titre);
+  font-weight: 900;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--cobalt);
+}
+.sommaire a {
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--encre);
+}
+.sommaire p {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+}
+
+/* Navigation entre parties */
+
+.suite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 4rem;
+  padding-block-start: 1rem;
+  border-block-start: 2px solid var(--encre);
+  font-family: var(--titre);
+  font-weight: 500;
+}
+
+/* Encadré de travail : ce qui reste à faire, visible publiquement. */
+
+.chantier {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surligneur);
+  font-size: 1rem;
+}
+.chantier > :last-child {
+  margin-block-end: 0;
+}
+
+/* Verbatims */
+
+.verbatim {
+  margin: 2rem 0;
+}
+.verbatim blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: 300;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+.verbatim figcaption {
+  margin-block-start: 0.5rem;
+  font-family: var(--titre);
+  font-size: 0.95rem;
+}
+
+/* Colophon */
+
+.registre {
+  width: 100%;
+  margin-block-end: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.registre th,
+.registre td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-block-start: 1px solid var(--trait);
+}
+.registre th {
+  font-family: var(--titre);
+  font-weight: 700;
+  border-block-start: 2px solid var(--encre);
+}
+.registre code {
+  font-size: 0.85rem;
+}
+
+/* Petits écrans */
+
+@media (max-width: 62rem) {
+  .feuille {
+    grid-template-columns: minmax(0, var(--mesure));
+  }
+  .nomenclature {
+    position: static;
+    border-block-start: 2px solid var(--encre);
+    padding-block-start: 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+  .planche {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+  .planche__illustration {
+    max-width: 12rem;
+  }
+  .murs {
+    grid-template-columns: 1fr;
+  }
+  .murs li + li {
+    border-inline-start: 0;
+    border-block-start: 8px solid var(--encre);
+  }
+  .registre thead {
+    display: none;
+  }
+  .registre tr,
+  .registre td {
+    display: block;
+  }
+  .registre td {
+    border: 0;
+    padding-block: 0.15rem;
+  }
+  .registre tr {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--trait);
+  }
+}

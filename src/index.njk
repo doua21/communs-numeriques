@@ -1,0 +1,75 @@
+---
+layout: base.njk
+classePage: accueil
+description: Une enquête sur l'open design, publiée comme un commun numérique.
+illustrations:
+  - libelle: « Community », CocoMaterial
+    fichier: care_people.svg
+  - libelle: « Investor 5 », CocoMaterial
+    fichier: investor_5.svg
+  - libelle: « Computer 1 », CocoMaterial
+    fichier: device_desktop_working_code.svg
+  - libelle: « Artificial Intelligence AI », CocoMaterial
+    fichier: ai.svg
+---
+<section class="planche" aria-labelledby="titre-accueil">
+  <h1 id="titre-accueil">Ce site est un <span class="insecable">commun.<span class="repere" aria-hidden="true">2</span></span></h1>
+  <figure class="planche__illustration">
+    <img src="/assets/illustrations/care_people.svg" alt="Une main ouverte qui porte un groupe de personnes souriantes." width="220" height="168">
+    <span class="repere repere--coin" aria-hidden="true">5</span>
+  </figure>
+  <p class="chapeau">Une enquête sur l'open design, publiée selon les règles qu'elle étudie : chaque fichier est libre, chaque licence est déclarée, et chaque page peut être corrigée par celles et ceux qui la <span class="insecable">lisent.<span class="repere" aria-hidden="true">3</span></span></p>
+</section>
+
+<p>Les numéros renvoient à la nomenclature : la liste des pièces qui composent la page, avec la licence de chacune. Vous pouvez reprendre n'importe laquelle, à ses conditions.</p>
+
+<h2>La question</h2>
+
+<p class="chapeau">Comment garder l'open design libre, engagé et accessible, alors que les obstacles techniques, le manque de financement et l'aspiration des créations par l'IA s'intensifient&#8239;?</p>
+
+<p>Par <strong>open design</strong>, nous entendons une approche du design dans laquelle les créations, les fichiers sources, les méthodes ou les ressources sont mis à disposition sous des conditions qui permettent de les consulter, de les utiliser, de les modifier et de les redistribuer.</p>
+
+<p>Ce partage répond souvent à l'<strong>intérêt général</strong> : des besoins collectifs, le bien-être de la société dans son ensemble. En design, cela veut dire donner à chacun, quels que soient ses moyens, des ressources qu'il peut adapter et réutiliser. <a href="https://cocomaterial.com">CocoMaterial</a> en est un exemple : ses illustrations inclusives servent notamment aux organisations qui n'ont pas les moyens de commander des créations graphiques.</p>
+
+<p>Intérêt général et commun ne sont pas synonymes. L'intérêt général est une finalité collective. Un commun suppose en plus des pratiques : partager, participer, décider ensemble des règles.</p>
+
+<h2>Trois murs</h2>
+
+<p>L'idéal d'un design entièrement ouvert, que chacun peut reprendre et transformer sans condition, se heurte à trois obstacles.</p>
+
+<ul class="murs">
+  <li>
+    <img src="/assets/illustrations/investor_5.svg" alt="" width="88" height="88">
+    <h3>L'argent</h3>
+    <p>Une ressource gratuite doit quand même payer son créateur et les serveurs qui l'hébergent. La gratuité totale n'existe pas.</p>
+  </li>
+  <li>
+    <img src="/assets/illustrations/device_desktop_working_code.svg" alt="" width="88" height="88">
+    <h3>La technique</h3>
+    <p>« Ouvert à tous », mais pour participer il faut souvent maîtriser des outils de développeur. Ces communs sont-ils démocratiques ou technocratiques&#8239;?</p>
+  </li>
+  <li>
+    <img src="/assets/illustrations/ai.svg" alt="" width="88" height="88">
+    <h3>L'aspiration par l'IA</h3>
+    <p>Les fichiers libres, partagés pour d'autres humains, servent aussi à entraîner des modèles d'IA commerciaux, sans retour vers celles et ceux qui les ont créés.</p>
+  </li>
+</ul>
+
+<h2>L'analyse</h2>
+
+<ol class="sommaire">
+  {%- for partie in collections.parties %}
+  <li>
+    <a href="{{ partie.url }}">{{ partie.data.title }}</a>
+    <p>{{ partie.data.description }}</p>
+  </li>
+  {%- endfor %}
+</ol>
+
+<p>Et pour finir&#8239;: <a href="/ouvertures/">le design libre peut-il survivre sans renoncer à son ouverture&#8239;?</a></p>
+
+<h2>Pourquoi cette forme</h2>
+
+<p>Nous aurions pu rendre un PDF. Nous avons préféré publier l'enquête comme un commun, pour éprouver nous-mêmes ce que nous décrivons. Le site n'utilise que des ressources libres, il déclare la licence de chacune, et il invite à le corriger.</p>
+
+<p>Cette forme a aussi ses limites, et nous les documentons : pour modifier une page, il faut un compte sur la forge et un minimum d'aisance avec ses outils. C'est le mur de la technique, vécu de l'intérieur. <a href="/contribuer/">Voir comment contribuer</a>.</p>

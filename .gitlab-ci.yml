@@ -1,0 +1,14 @@
+# Publication sur GitLab Pages à chaque modification de la branche principale.
+pages:
+  image: node:22-alpine
+  script:
+    - npm ci
+    # Chemin du site sur GitLab Pages : « / » avec un domaine unique, « /design-communs/ » sinon.
+    - export CHEMIN_BASE="$(echo "$CI_PAGES_URL" | sed -E 's#^https?://[^/]+##')/"
+    - npx @11ty/eleventy
+    - mv _site public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
