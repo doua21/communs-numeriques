@@ -1,0 +1,37 @@
+[
+  {
+    "agent": "GPTBot",
+    "operateur": "OpenAI",
+    "usage": "collecte de textes et d'images pour entraîner ses modèles"
+  },
+  {
+    "agent": "ClaudeBot",
+    "operateur": "Anthropic",
+    "usage": "collecte de pages pour entraîner ses modèles"
+  },
+  {
+    "agent": "Google-Extended",
+    "operateur": "Google",
+    "usage": "autorisation d'entraîner ses modèles d'IA ; ne bloque pas le référencement dans le moteur de recherche"
+  },
+  {
+    "agent": "Applebot-Extended",
+    "operateur": "Apple",
+    "usage": "autorisation d'entraîner ses modèles d'IA ; ne bloque pas Siri ni la recherche"
+  },
+  {
+    "agent": "Meta-ExternalAgent",
+    "operateur": "Meta",
+    "usage": "collecte de pages pour entraîner ses modèles"
+  },
+  {
+    "agent": "Bytespider",
+    "operateur": "ByteDance",
+    "usage": "collecte de pages pour entraîner ses modèles"
+  },
+  {
+    "agent": "CCBot",
+    "operateur": "Common Crawl (association à but non lucratif)",
+    "usage": "archive ouverte du web, utilisée par la recherche et pour constituer des jeux d'entraînement comme LAION-5B"
+  }
+]

@@ -552,6 +552,10 @@ strong {
 .registre code {
   font-size: 0.85rem;
 }
+/* Un nom de robot se lit d'un bloc : pas de coupure au trait d'union. */
+.registre--robots code {
+  white-space: nowrap;
+}
 
 /* Petits écrans */
 

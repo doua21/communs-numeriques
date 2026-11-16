@@ -18,6 +18,7 @@ path = [
   ".gitignore",
   ".gitlab-ci.yml",
   "REUSE.toml",
+  "src/robots.njk",
   "src/_includes/**",
   "src/_data/**",
   "src/assets/css/**",

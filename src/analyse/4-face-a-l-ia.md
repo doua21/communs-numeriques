@@ -25,7 +25,9 @@ LAION-5B n'est pas composé que de ressources libres ou issues de l'open design 
 
 ### Une piste : les CC signals
 
-Des initiatives cherchent à faire évoluer les conditions de partage à l'ère de l'IA. C'est le cas des [CC signals](https://creativecommons.org/cc-signals/), proposés par Creative Commons en 2025. Ce ne sont pas des licences : ce sont des signaux par lesquels une personne qui publie une collection exprime ce qu'elle attend des développeurs d'IA qui l'utilisent, comme la mention de la source ou une contribution en retour. Ils cherchent un partage plus réciproque, sans renoncer à l'ouverture.
+Des initiatives cherchent à faire évoluer les conditions de partage à l'ère de l'IA. C'est le cas des [CC signals](https://creativecommons.org/cc-signals/), proposés par Creative Commons en 2025. Ce ne sont pas des licences : ce sont des signaux par lesquels une personne qui publie une collection exprime ce qu'elle attend des développeurs d'IA qui l'utilisent, comme la mention de la source ou une contribution en retour. Ils cherchent un partage plus réciproque, sans renoncer à l'ouverture. Fin 2026, ils n'étaient pas encore utilisables : Creative Commons annonce une phase de test publique pour 2027.
+
+En attendant, ce site exprime son refus avec les moyens disponibles, et en documente les limites : voir [Ce site et l'IA](/ia/).
 
 ## Le décalage entre les communautés et les usages commerciaux
 

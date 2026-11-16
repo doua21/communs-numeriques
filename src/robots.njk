@@ -1,0 +1,19 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+# Ce site est un commun : vous pouvez le lire, le copier et le modifier
+# selon sa licence (CC BY-SA 4.0 pour les textes).
+# Nous refusons en revanche qu'il serve à entraîner des modèles d'IA.
+# Pourquoi, et les limites de ce refus : /ia/
+
+# Préférence d'usage, selon le brouillon de l'IETF « AI Preferences »
+# (draft-ietf-aipref-attach). Ce n'est pas encore une norme.
+User-Agent: *
+Allow: /
+Content-Usage: train-ai=n, search=y
+{% for robot in robotsIA %}
+# {{ robot.operateur }}
+User-Agent: {{ robot.agent }}
+Disallow: /
+{% endfor %}

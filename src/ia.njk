@@ -1,0 +1,62 @@
+---
+layout: base.njk
+title: Ce site et l'IA
+description: Ce que nous refusons aux robots d'entraînement des IA, et pourquoi ce refus reste fragile.
+permalink: /ia/
+---
+<h1>Ce site et l'IA</h1>
+
+<p class="chapeau">Vous pouvez lire ce site, le copier, le modifier et le republier, selon sa licence. Nous demandons en revanche qu'il ne serve pas à entraîner des modèles d'intelligence artificielle. Cette page dit comment nous le demandons, et pourquoi la demande ne suffit pas.</p>
+
+<h2>Ce que nous déclarons</h2>
+
+<p>Le fichier <a href="/robots.txt"><code>robots.txt</code></a>, placé à la racine du site, s'adresse aux robots qui parcourent le web. Il ferme le site aux robots suivants, dont le rôle est de collecter des contenus pour l'entraînement des IA :</p>
+
+<table class="registre registre--robots">
+  <thead>
+    <tr>
+      <th scope="col">Robot</th>
+      <th scope="col">Exploité par</th>
+      <th scope="col">À quoi il sert</th>
+    </tr>
+  </thead>
+  <tbody>
+    {%- for robot in robotsIA %}
+    <tr>
+      <td><code>{{ robot.agent }}</code></td>
+      <td>{{ robot.operateur }}</td>
+      <td>{{ robot.usage }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+
+<p>Ce tableau est généré à partir de la même liste que le fichier <code>robots.txt</code> : les deux ne peuvent pas se contredire.</p>
+
+<p>Pour tous les autres robots, le fichier ajoute une ligne <code>Content-Usage: train-ai=n, search=y</code> : pas d'entraînement d'IA, mais le référencement par les moteurs de recherche reste bienvenu. Cette syntaxe vient d'un travail en cours de l'IETF, l'organisme qui normalise les protocoles d'Internet. Elle n'est pas encore une norme.</p>
+
+<h2>Pourquoi</h2>
+
+<p>Les ressources libres sont partagées pour que d'autres humains les reprennent et les améliorent. Aspirées pour entraîner un modèle commercial, elles ne reviennent jamais vers celles et ceux qui les ont créées. C'est le troisième mur décrit dans <a href="/analyse/face-a-l-ia/">la partie 4</a>.</p>
+
+<p>Le droit européen donne un appui à ce refus. La directive sur le droit d'auteur de 2019 autorise la fouille automatique de textes et de données, sauf si l'auteur s'y oppose « par des procédés lisibles par machine » (article 4). Un fichier <code>robots.txt</code> est l'exemple le plus courant d'un tel procédé.</p>
+
+<h2>Ce que ce refus ne garantit pas</h2>
+
+<ul>
+  <li><strong>C'est une demande, pas un verrou.</strong> Un robot peut ignorer le fichier <code>robots.txt</code>. Rien ne l'en empêche techniquement.</li>
+  <li><strong>La liste vieillit vite.</strong> De nouveaux robots apparaissent, d'autres changent de nom. Un robot absent de la liste n'est concerné que par la ligne <code>Content-Usage</code>, qu'il n'est pas tenu de lire.</li>
+  <li><strong>Le refus ne vaut que pour l'avenir.</strong> Ce qui a déjà été collecté reste dans les jeux de données existants.</li>
+  <li><strong>Notre hébergeur limite ce que nous pouvons déclarer.</strong> GitLab Pages ne permet pas d'ajouter la même préférence dans les en-têtes HTTP de chaque page. Et si le site est servi dans un sous-dossier (<code>compte.gitlab.io/design-communs/</code>), les robots ne trouvent pas le fichier <code>robots.txt</code>, qu'ils ne cherchent qu'à la racine du domaine.</li>
+  <li><strong>Les CC signals ne sont pas encore disponibles.</strong> Creative Commons prépare un moyen de dire, plutôt que « non », « oui, à condition de… » : citer la source, contribuer en retour. Une phase de test publique est annoncée pour 2027. Nous les adopterons quand ils existeront.</li>
+</ul>
+
+<h2>Une contradiction que nous assumons</h2>
+
+<p>La licence CC BY-SA de nos textes autorise toute réutilisation, à condition de citer et de partager à l'identique. En refusant l'entraînement des IA, nous demandons plus que notre propre licence. Ce site restreint donc son ouverture pour la protéger : c'est exactement la tension que nous étudions.</p>
+
+<p>Le cas de <code>CCBot</code> la rend concrète. Common Crawl est une association qui archive le web et met cette archive à la disposition de tous, chercheurs compris : c'est un commun. Mais cette archive a aussi servi à constituer LAION-5B et bien d'autres jeux d'entraînement. Bloquer <code>CCBot</code>, c'est se retirer d'un commun pour échapper à ses usages commerciaux.</p>
+
+<div class="chantier">
+<p>À trancher par le groupe : garder <code>CCBot</code> dans la liste, ou l'en retirer. La liste se modifie dans <code>src/_data/robotsIA.json</code>.</p>
+</div>
