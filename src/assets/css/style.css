@@ -149,6 +149,12 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* Sélection du texte : un coup de surligneur jaune, comme une annotation. */
+::selection {
+  background: var(--surligneur);
+  color: var(--encre);
+}
+
 /* Texte lu par les lecteurs d'écran, invisible à l'écran. */
 .visuellement-masque {
   position: absolute;
@@ -1225,6 +1231,7 @@ strong {
 /* Les trois murs : séparés par de vrais murs. */
 
 .murs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 2rem 0 1rem;
@@ -1233,10 +1240,93 @@ strong {
   border-block: 2px solid var(--encre);
 }
 .murs li {
-  padding: 1.25rem 1.25rem 1.5rem;
+  position: relative;
+  display: grid;
+  /* La porte pivote en perspective, sur son bord gauche ; ce qui dépasse du mur
+     pendant qu'elle pivote est coupé. */
+  perspective: 900px;
+  overflow: hidden;
 }
 .murs li + li {
-  border-inline-start: 8px solid var(--encre);
+  margin: 0;
+}
+/* Les cloisons : de vrais murs entre les obstacles. Quand la section arrive à l'écran,
+   elles se dressent depuis le sol, l'une après l'autre (classe « dresses », posée par
+   assets/js/accueil.js). Sans JavaScript, elles sont déjà debout. */
+.murs li + li::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  width: 8px;
+  background: var(--encre);
+  transform-origin: bottom;
+  transition: transform 520ms var(--courbe);
+}
+.murs li:nth-child(3)::before {
+  transition-delay: 220ms;
+}
+.js .murs:not(.dresses) li + li::before {
+  transform: scaleY(0);
+}
+/* Le passage, derrière la porte : la partie de l'analyse qui traite cet obstacle. */
+.mur__passage {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.25rem;
+  padding: 1.25rem 1.25rem 1.5rem 2rem;
+  background: var(--cobalt);
+  color: var(--papier);
+  font-family: var(--titre);
+  text-align: right;
+  text-decoration: none;
+}
+.mur__numero {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.mur__titre-partie {
+  max-width: 70%;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+/* La porte : la face du mur, qui pivote au survol pour découvrir le passage. */
+.mur__face {
+  position: relative;
+  grid-area: 1 / 1;
+  padding: 1.25rem 1.25rem 1.5rem 1.75rem;
+  background: var(--papier);
+  transform-origin: left center;
+  transition:
+    transform 480ms var(--courbe),
+    box-shadow 480ms var(--courbe);
+}
+.mur:first-child .mur__face {
+  padding-inline-start: 1.25rem;
+}
+.mur:hover .mur__face,
+.mur:focus-within .mur__face {
+  transform: rotateY(-72deg);
+  box-shadow: 6px 0 0 var(--encre);
+}
+/* Toute la porte est cliquable : le lien s'étend sur la face. */
+.mur__lien {
+  display: inline-block;
+  margin-block-start: 0.75rem;
+  padding-block: 0.2rem;
+  font-family: var(--titre);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.mur__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 .murs img {
   width: 5.5rem;
@@ -1396,9 +1486,19 @@ strong {
   .murs {
     grid-template-columns: 1fr;
   }
-  .murs li + li {
-    border-inline-start: 0;
-    border-block-start: 8px solid var(--encre);
+  /* Les murs s'empilent : les cloisons deviennent des barres horizontales,
+     qui se tracent de gauche à droite. */
+  .murs li + li::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 8px;
+    transform-origin: left;
+  }
+  .js .murs:not(.dresses) li + li::before {
+    transform: scaleX(0);
+  }
+  .mur .mur__face {
+    padding: 1.75rem 1.25rem 1.5rem;
   }
   .registre thead {
     display: none;

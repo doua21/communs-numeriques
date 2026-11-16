@@ -125,3 +125,25 @@ if (racine.classList.contains("montage-en-cours") && planche && modele) {
 } else {
   racine.classList.remove("montage-en-cours");
 }
+
+// Les trois murs se dressent quand leur section arrive à l'écran (classe « dresses »).
+// Sans observation possible, ou si la personne a demandé à réduire les animations,
+// ils sont dressés d'emblée.
+const murs = document.querySelector(".murs");
+if (murs) {
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduit || !("IntersectionObserver" in window)) {
+    murs.classList.add("dresses");
+  } else {
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        if (entrees.some((e) => e.isIntersecting)) {
+          murs.classList.add("dresses");
+          observateur.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observateur.observe(murs);
+  }
+}

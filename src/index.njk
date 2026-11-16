@@ -5,10 +5,10 @@ description: Une enquête sur l'open design, publiée comme un commun numérique
 illustrations:
   - libelle: « Community », CocoMaterial
     fichier: care_people.svg
-  - libelle: « Investor 5 », CocoMaterial
-    fichier: investor_5.svg
   - libelle: « Computer 1 », CocoMaterial
     fichier: device_desktop_working_code.svg
+  - libelle: « Investor 5 », CocoMaterial
+    fichier: investor_5.svg
   - libelle: « Artificial Intelligence AI », CocoMaterial
     fichier: ai.svg
 ---
@@ -54,22 +54,33 @@ illustrations:
 
 <p>L'idéal d'un design entièrement ouvert, que chacun peut reprendre et transformer sans condition, se heurte à trois obstacles.</p>
 
+{#- Les trois murs se dressent quand la section arrive à l'écran (assets/js/accueil.js),
+    et chacun s'ouvre comme une porte sur la partie de l'analyse qui le traite. #}
+{%- set murs = [
+  { titre: "La technique", illustration: "device_desktop_working_code.svg", partie: 2, texte: "« Ouvert à tous », mais pour participer il faut souvent maîtriser des outils de développeur. Ces communs sont-ils démocratiques ou technocratiques&#8239;?" },
+  { titre: "L'argent", illustration: "investor_5.svg", partie: 3, texte: "Une ressource gratuite doit quand même payer son créateur et les serveurs qui l'hébergent. La gratuité totale n'existe pas." },
+  { titre: "L'aspiration par l'IA", illustration: "ai.svg", partie: 4, texte: "Les fichiers libres, partagés pour d'autres humains, servent aussi à entraîner des modèles d'IA commerciaux, sans retour vers celles et ceux qui les ont créés." }
+] %}
 <ul class="murs">
-  <li>
-    <img src="/assets/illustrations/investor_5.svg" alt="" width="88" height="88">
-    <h3>L'argent</h3>
-    <p>Une ressource gratuite doit quand même payer son créateur et les serveurs qui l'hébergent. La gratuité totale n'existe pas.</p>
+  {%- for mur in murs %}
+  {%- for p in collections.parties %}{% if p.data.ordre == mur.partie %}
+  <li class="mur">
+    {#- Le passage découvert derrière la porte mène aussi à la partie. Pour le clavier et
+        les lecteurs d'écran, c'est le lien « Lire la partie » qui compte : celui-ci est
+        ignoré par eux. #}
+    <a class="mur__passage" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+      <span class="mur__numero">Partie {{ p.data.ordre }}</span>
+      <span class="mur__titre-partie">{{ p.data.title }}</span>
+    </a>
+    <div class="mur__face">
+      <img src="/assets/illustrations/{{ mur.illustration }}" alt="" width="88" height="88">
+      <h3>{{ mur.titre }}</h3>
+      <p>{{ mur.texte | safe }}</p>
+      <a class="mur__lien" href="{{ p.url }}">Lire la partie {{ p.data.ordre }}<span class="visuellement-masque"> : {{ p.data.title }}</span></a>
+    </div>
   </li>
-  <li>
-    <img src="/assets/illustrations/device_desktop_working_code.svg" alt="" width="88" height="88">
-    <h3>La technique</h3>
-    <p>« Ouvert à tous », mais pour participer il faut souvent maîtriser des outils de développeur. Ces communs sont-ils démocratiques ou technocratiques&#8239;?</p>
-  </li>
-  <li>
-    <img src="/assets/illustrations/ai.svg" alt="" width="88" height="88">
-    <h3>L'aspiration par l'IA</h3>
-    <p>Les fichiers libres, partagés pour d'autres humains, servent aussi à entraîner des modèles d'IA commerciaux, sans retour vers celles et ceux qui les ont créés.</p>
-  </li>
+  {%- endif %}{% endfor %}
+  {%- endfor %}
 </ul>
 
 <h2>L'analyse</h2>
