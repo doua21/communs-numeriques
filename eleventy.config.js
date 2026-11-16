@@ -33,6 +33,8 @@ export default function (eleventyConfig) {
     ...illustrations.map((i) => ({
       libelle: `Illustration : ${i.libelle}`,
       chemin: `src/assets/illustrations/${i.fichier}`,
+      cibles: `img[src$="/${i.fichier}"]`,
+      couche: "illustrations",
     })),
   ]);
 

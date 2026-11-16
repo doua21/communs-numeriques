@@ -11,7 +11,7 @@ permalink: /contribuer/
 
 ## Modifier une page depuis le navigateur
 
-1. Cliquez sur « Modifier cette page », dans la nomenclature de la page concernée.
+1. Sur la page concernée, cliquez sur « Modifier », en haut à droite.
 2. Connectez-vous à {{ site.nomForge }}, ou créez un compte (c'est gratuit).
 3. {{ site.nomForge }} vous propose de copier le dépôt dans votre compte (un « fork ») : acceptez. Vos modifications ne touchent pas directement le site.
 4. Modifiez le texte. Il est écrit en Markdown : un dièse `#` marque un titre, des astérisques `**comme ceci**` mettent en gras.

@@ -83,6 +83,8 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
@@ -129,7 +131,7 @@ a:hover {
 /* Le surligneur : au survol, un lien du texte se surligne comme une annotation.
    Le soulignement reste : la couleur n'est jamais le seul indice. */
 .texte a:not([class]),
-.nomenclature a:not([class]),
+.marge a:not([class]),
 .pied a {
   background-image: linear-gradient(var(--surligneur), var(--surligneur));
   background-repeat: no-repeat;
@@ -138,13 +140,26 @@ a:hover {
   transition: background-size var(--duree) var(--courbe);
 }
 .texte a:not([class]):hover,
-.nomenclature a:not([class]):hover,
+.marge a:not([class]):hover,
 .pied a:hover {
   background-size: 100% 100%;
 }
 :focus-visible {
   outline: 3px solid var(--cobalt);
   outline-offset: 3px;
+}
+
+/* Texte lu par les lecteurs d'écran, invisible à l'écran. */
+.visuellement-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .evitement {
@@ -321,14 +336,36 @@ strong {
 
 /* Nomenclature */
 
-.nomenclature {
+/* La marge de droite : la nomenclature (légende de la vue éclatée) et l'historique. */
+.marge {
   position: sticky;
   top: 1.5rem;
   align-self: start;
-  view-transition-name: nomenclature;
+  view-transition-name: marge;
   font-family: var(--titre);
   font-size: 0.95rem;
   line-height: 1.4;
+}
+/* Avec JavaScript, la nomenclature se replie : elle s'ouvre quand on démonte la page,
+   en se dépliant depuis le haut de la marge, comme une légende qu'on déroule.
+   Sans JavaScript, elle reste affichée : les licences restent toujours lisibles. */
+.js .nomenclature {
+  display: none;
+}
+.js .nomenclature.ouverte {
+  display: block;
+  margin-block-end: 1.5rem;
+  animation: legende-deroule 360ms var(--courbe) both;
+}
+@keyframes legende-deroule {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
 }
 .nomenclature h2 {
   font-size: 1.1rem;
@@ -419,24 +456,101 @@ strong {
   width: 1.15rem;
   height: 1.15rem;
 }
-.nomenclature__note {
-  margin-block-start: 0.75rem;
-  font-size: 0.875rem;
-}
 
-/* Réutiliser cette page : une fiche sur papier quadrillé, comme la planche de l'accueil. */
+/* Réutiliser la page : une fiche sur papier quadrillé, qui se détache du bord droit
+   de la planche pour partir avec la personne qui reprend la page. */
 .reutiliser {
-  margin-block-start: 3rem;
-  padding: 1.5rem;
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(34rem, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2.25rem) 2.5rem;
+  overflow-y: auto;
+  color: var(--encre);
+  font-size: 1.05rem;
   background-color: var(--papier);
   background-image:
     linear-gradient(var(--quadrillage) 1px, transparent 1px),
     linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
   background-size: 1.5rem 1.5rem;
-  border: 2px solid var(--encre);
+  border: 0;
+  border-inline-start: 2px solid var(--encre);
+  box-shadow: -8px 0 0 var(--encre);
+  /* Ouverture et fermeture : la fiche glisse depuis le bord droit. */
+  transform: translateX(105%);
+  transition:
+    transform 280ms var(--courbe),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+.reutiliser:popover-open {
+  transform: translateX(0);
+}
+@starting-style {
+  .reutiliser:popover-open {
+    transform: translateX(105%);
+  }
+}
+.reutiliser::backdrop {
+  background: rgb(20 24 58 / 0);
+  transition:
+    background-color 280ms var(--courbe),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+.reutiliser:popover-open::backdrop {
+  background: rgb(20 24 58 / 0.35);
+}
+@starting-style {
+  .reutiliser:popover-open::backdrop {
+    background: rgb(20 24 58 / 0);
+  }
+}
+.reutiliser__entete {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
 }
 .reutiliser h2 {
-  margin-block-start: 0;
+  margin: 0;
+}
+.bouton-fermer {
+  flex-shrink: 0;
+}
+
+/* Outils du bandeau : démonter, réutiliser, modifier. Même gabarit pour les trois ;
+   « Modifier », l'action de contribution, garde le jaune. */
+.bandeau__outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bandeau__outils .bouton-modifier {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+.bandeau__outils .bouton-modifier svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+/* Sur petit écran, les trois outils tiennent sur une ligne : on garde les libellés,
+   on retire les icônes. */
+@media (max-width: 40rem) {
+  .bandeau__outils {
+    gap: 0.4rem;
+  }
+  .bandeau__outils :is(.bouton-secondaire, .bouton-modifier) {
+    padding-inline: 0.75rem;
+  }
+  .bandeau__outils svg {
+    display: none;
+  }
 }
 .reutiliser h3 {
   margin-block: 1.25rem 0.5rem;
@@ -713,23 +827,163 @@ strong {
   }
 }
 
-/* Sur un écran peu haut, la nomenclature dépasserait la fenêtre : elle défile avec le texte. */
+/* Démonter la page : vue éclatée, comme sur une notice de montage.
+   La feuille reste à plat (elle doit rester lisible et défilable sur toute sa longueur) :
+   ce sont les pièces qui se soulèvent, avec le même geste que les boutons, une ombre
+   pleine. Plus une pièce est haute dans l'empilement, plus elle se soulève : le texte
+   reste posé, les titres se lèvent, puis les icônes, puis les illustrations.
+   On démonte dans l'ordre inverse du montage, et l'on remonte dans l'autre sens. */
+.bouton-demonter[hidden] {
+  display: none;
+}
+.texte--atelier {
+  transition:
+    background-color 300ms var(--courbe),
+    box-shadow 300ms var(--courbe);
+}
+.texte--atelier [data-couche] {
+  position: relative;
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+  transition:
+    transform 320ms var(--courbe),
+    box-shadow 320ms var(--courbe),
+    background-color 320ms var(--courbe),
+    outline-color 240ms var(--courbe);
+}
+/* La feuille : le papier quadrillé apparaît sous les pièces. */
+.texte.demontee {
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  box-shadow: 0 0 0 1.25rem var(--papier), 0 0 0 calc(1.25rem + 2px) var(--encre);
+}
+/* Le texte reste posé : il est seulement détouré. */
+.demontee [data-couche="texte"] {
+  outline-color: var(--trait);
+}
+/* Les pièces soulevées : fond de papier, contour cobalt, ombre pleine à leur hauteur. */
+.demontee :is([data-couche="titres"], [data-couche="icones"], [data-couche="illustrations"]) {
+  background-color: var(--papier);
+  outline: 2px solid var(--cobalt);
+  outline-offset: 0;
+}
+.demontee [data-couche="titres"] {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--encre);
+}
+.demontee [data-couche="icones"] {
+  transform: translate(-6px, -6px);
+  box-shadow: 6px 6px 0 var(--encre);
+}
+.demontee [data-couche="illustrations"] {
+  transform: translate(-10px, -10px);
+  box-shadow: 10px 10px 0 var(--encre);
+}
+/* Ordre du démontage : les illustrations se détachent d'abord, le texte en dernier. */
+.demontee [data-couche="illustrations"] { transition-delay: 0ms; }
+.demontee [data-couche="icones"] { transition-delay: 120ms; }
+.demontee [data-couche="titres"] { transition-delay: 240ms; }
+.demontee [data-couche="texte"] { transition-delay: 360ms; }
+/* Remontage, dans l'ordre inverse : le texte d'abord, les illustrations en dernier. */
+.texte--atelier:not(.demontee) [data-couche="titres"] { transition-delay: 100ms; }
+.texte--atelier:not(.demontee) [data-couche="icones"] { transition-delay: 200ms; }
+.texte--atelier:not(.demontee) [data-couche="illustrations"] { transition-delay: 300ms; }
+
+/* Les renvois : chaque pièce est reliée par un trait au numéro de sa ligne dans la
+   nomenclature, posé dans la marge gauche, comme sur un dessin technique. Les traits
+   se tracent une fois les pièces soulevées. */
+.texte--atelier {
+  position: relative;
+}
+/* Les repères d'origine de l'accueil font doublon avec ceux de la vue éclatée. */
+.demontee .repere:not(.renvois .repere) {
+  visibility: hidden;
+}
+.renvois {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.renvois svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+.renvois path {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1.5;
+  /* Le trait se dessine du numéro vers la pièce. */
+  stroke-dasharray: var(--longueur);
+  stroke-dashoffset: var(--longueur);
+  transition: stroke-dashoffset 420ms var(--courbe);
+}
+.renvois circle {
+  fill: var(--cobalt);
+  opacity: 0;
+  transition: opacity 150ms var(--courbe) 380ms;
+}
+.renvois .groupe-reperes {
+  position: absolute;
+  display: flex;
+  gap: 0.2rem;
+  opacity: 0;
+  transform: translateX(-0.5rem);
+  transition:
+    opacity 200ms var(--courbe),
+    transform 200ms var(--courbe);
+}
+.renvois .repere {
+  margin: 0;
+  vertical-align: baseline;
+  background: var(--papier);
+}
+.renvois .repere::before {
+  display: none;
+}
+.renvois.traces .groupe-reperes {
+  opacity: 1;
+  transform: none;
+}
+.renvois.traces path {
+  stroke-dashoffset: 0;
+}
+.renvois.traces circle {
+  opacity: 1;
+}
+/* Le cadre de la feuille démontée déborde légèrement de sa colonne : on coupe ce qui
+   dépasserait de la page (« clip » ne crée pas de zone de défilement : la marge
+   reste collante). */
+.feuille {
+  overflow-x: clip;
+}
+
+/* Sur un écran peu haut, la marge dépasserait la fenêtre : elle défile avec le texte. */
 @media (max-height: 50rem) {
-  .nomenclature {
+  .marge {
     position: static;
   }
 }
 
 /* Historique : les personnes derrière la page, tirées de Git. */
 .historique {
-  margin-block-start: 1.5rem;
   padding-block-start: 0.75rem;
   border-block-start: 2px solid var(--encre);
 }
-.historique h3 {
+.historique h2 {
   font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0;
   margin: 0 0 0.4rem;
+}
+.historique .historique__note {
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
 }
 .historique p {
   margin: 0 0 0.3rem;
@@ -1030,7 +1284,7 @@ strong {
   .feuille {
     grid-template-columns: minmax(0, var(--mesure));
   }
-  .nomenclature {
+  .marge {
     position: static;
     border-block-start: 2px solid var(--encre);
     padding-block-start: 1.5rem;
