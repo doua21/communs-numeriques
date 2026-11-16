@@ -12,16 +12,33 @@ illustrations:
   - libelle: « Artificial Intelligence AI », CocoMaterial
     fichier: ai.svg
 ---
+{#- L'accueil se monte à chaque affichage, à plusieurs mains : des curseurs apportent
+    chaque pièce sur la planche (voir assets/js/accueil.js). Ce script s'exécute avant
+    l'affichage de la planche, pour cacher les pièces avant leur arrivée. Pas de montage
+    si la personne a demandé à réduire les animations. #}
+<script>
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.classList.add("montage-en-cours");
+  }
+</script>
+{#- Les pièces sont apportées par les membres du groupe, chacune par un curseur à son nom,
+    dans l'ordre du montage : le texte, le titre, puis l'illustration. #}
 <section class="planche" aria-labelledby="titre-accueil">
-  <h1 id="titre-accueil">Ce site est <span class="insecable">un commun.<span class="repere" aria-hidden="true">1</span></span></h1>
-  <figure class="planche__illustration">
+  <h1 id="titre-accueil" data-porte-par="Morgane">Ce site est <span class="insecable">un commun.</span></h1>
+  <figure class="planche__illustration" data-porte-par="Doua">
     <img src="/assets/illustrations/care_people.svg" alt="Une main ouverte qui porte un groupe de personnes souriantes." width="220" height="168">
-    <span class="repere repere--coin" aria-hidden="true">4</span>
   </figure>
-  <p class="chapeau">Une enquête sur l'open design, publiée selon les règles qu'elle étudie : chaque fichier est libre, chaque licence est déclarée, et chaque page peut être corrigée par celles et ceux qui la <span class="insecable">lisent.<span class="repere" aria-hidden="true">2</span></span></p>
+  <p class="chapeau" data-porte-par="Doua">Une enquête sur l'open design, publiée selon les règles qu'elle étudie : chaque fichier est libre, chaque licence est déclarée, et chaque page peut être corrigée par celles et ceux qui la lisent.</p>
 </section>
+<template id="modele-curseur">
+  <div class="curseur" aria-hidden="true">
+    {{ "src/assets/icons/mouse-pointer-2.svg" | svgEnLigne | safe }}
+    <span class="curseur__nom"></span>
+  </div>
+</template>
+<script src="/assets/js/accueil.js" defer></script>
 
-<p>Les numéros renvoient à la nomenclature : la liste des pièces qui composent la page, avec la licence de chacune. Pour la voir, démontez la page avec le bouton « Démonter », en haut. Vous pouvez reprendre n'importe quelle pièce, à ses conditions.</p>
+<p>Chaque page est faite de pièces libres : des polices, des icônes, des illustrations. Pour voir lesquelles et ce que leur licence vous autorise, démontez la page avec le bouton « Démonter », en haut. Vous pouvez reprendre n'importe quelle pièce, à ses conditions.</p>
 
 <h2>La question</h2>
 

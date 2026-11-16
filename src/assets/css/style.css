@@ -1127,8 +1127,8 @@ strong {
 .planche {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(8rem, 12rem);
-  gap: 1.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 10rem);
+  gap: 1.5rem 1.5rem;
   align-items: end;
   margin-block-end: 3rem;
   padding: 2rem;
@@ -1139,12 +1139,17 @@ strong {
   background-size: 1.5rem 1.5rem;
   border: 2px solid var(--encre);
 }
+/* Le titre occupe toute la largeur ; dessous, le texte et l'illustration se partagent
+   la ligne. */
 .planche h1 {
+  grid-column: 1 / -1;
   margin: 0;
   font-size: clamp(2.4rem, 4.6vw, 4rem);
 }
 .planche__illustration {
   position: relative;
+  grid-column: 2;
+  grid-row: 2;
   margin: 0;
 }
 /* Le repère ne passe jamais seul à la ligne. */
@@ -1157,48 +1162,64 @@ strong {
   mix-blend-mode: multiply;
 }
 .planche .chapeau {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  grid-row: 2;
   margin: 0;
   max-width: 34rem;
 }
-/* Les repères renvoient au numéro de la pièce dans la nomenclature.
-   Posés en fin de texte comme un appel de note, reliés par un trait de cote. */
-.repere {
-  position: relative;
-  margin-inline-start: 1.75rem;
-  vertical-align: 0.35em;
-  letter-spacing: 0;
+/* L'accueil se monte à plusieurs mains (assets/js/accueil.js) : des curseurs nommés
+   apportent chaque pièce sur la planche. Avant leur arrivée, les pièces sont cachées.
+   Filet de sécurité : si le script ne se charge pas, elles apparaissent d'elles-mêmes
+   au bout de 7 secondes. */
+.montage-en-cours .planche :is(.chapeau, h1, .planche__illustration) {
+  opacity: 0;
+  animation: filet-de-securite 0s 7s forwards;
 }
-.repere::before {
-  content: "";
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  width: 1.4rem;
-  height: 2px;
-  background: var(--cobalt);
-  transform-origin: right center;
-}
-.repere--coin {
-  position: absolute;
-  top: -0.5rem;
-  left: -0.5rem;
-  margin: 0;
-}
-.repere--coin::before {
-  display: none;
-}
-
-/* Un seul mouvement : les traits de cote se tracent au chargement. */
-@media (prefers-reduced-motion: no-preference) {
-  .planche .repere::before {
-    animation: trace 700ms ease-out 200ms both;
+@keyframes filet-de-securite {
+  to {
+    opacity: 1;
   }
 }
-@keyframes trace {
-  from {
-    transform: scaleX(0);
-  }
+.curseur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.curseur svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: var(--couleur-curseur);
+  stroke: var(--papier);
+  stroke-width: 1.5;
+  filter: drop-shadow(1px 1px 0 var(--encre));
+}
+.curseur__nom {
+  margin: 1.1rem 0 0 -0.35rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--couleur-curseur);
+  color: var(--texte-curseur);
+  font-family: var(--titre);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 2px solid var(--encre);
+}
+.curseur--cobalt {
+  --couleur-curseur: var(--cobalt);
+  --texte-curseur: var(--papier);
+}
+.curseur--surligneur {
+  --couleur-curseur: var(--surligneur);
+  --texte-curseur: var(--encre);
+}
+.curseur--encre {
+  --couleur-curseur: var(--encre);
+  --texte-curseur: var(--papier);
 }
 
 /* Les trois murs : séparés par de vrais murs. */
@@ -1366,6 +1387,11 @@ strong {
   }
   .planche__illustration {
     max-width: 12rem;
+  }
+  .planche__illustration,
+  .planche .chapeau {
+    grid-column: auto;
+    grid-row: auto;
   }
   .murs {
     grid-template-columns: 1fr;
