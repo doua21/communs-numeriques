@@ -677,6 +677,183 @@ strong {
   font-weight: 700;
 }
 
+/* Le mode brouillon : la page devient une épreuve à corriger. Les blocs modifiables
+   sont cernés de pointillés, celui qu'on corrige d'un trait plein, et chaque passage
+   changé reste surligné, comme une correction. Une barre en bas de l'écran rappelle
+   qu'on est en brouillon et propose d'envoyer les changements. */
+button.bouton-modifier {
+  font: inherit;
+  font-family: var(--titre);
+  font-weight: 700;
+  cursor: pointer;
+}
+.bouton-modifier[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.bandeau__outils .bouton-modifier[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--papier);
+}
+.brouillon-actif body {
+  padding-block-end: 9rem;
+}
+.brouillon[hidden] {
+  display: none;
+}
+.brouillon {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem var(--gouttiere);
+  color: var(--papier);
+  background: var(--encre);
+  border-block-start: 4px solid var(--surligneur);
+}
+.brouillon h2 {
+  display: inline;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--surligneur);
+}
+.brouillon__texte p {
+  display: inline;
+  margin: 0 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+.brouillon__texte .brouillon__compte {
+  display: block;
+  margin: 0.2rem 0 0;
+  font-family: var(--titre);
+  font-weight: 700;
+}
+.brouillon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.brouillon .bouton-modifier,
+.brouillon .bouton-secondaire {
+  min-height: 44px;
+  padding-block: 0.5rem;
+  border-color: var(--papier);
+}
+/* Sur petit écran, la barre se resserre : le mode d'emploi tient en une ligne courte,
+   et les deux boutons côte à côte. */
+@media (max-width: 40rem) {
+  .brouillon {
+    padding-block: 0.6rem;
+    gap: 0.5rem;
+  }
+  .brouillon__texte .brouillon__aide {
+    display: none;
+  }
+  .brouillon__texte .brouillon__compte {
+    display: inline;
+    margin-inline-start: 0.5rem;
+  }
+  .brouillon__actions {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .brouillon__actions > :first-child {
+    flex: 1;
+    justify-content: center;
+  }
+  .brouillon .brouillon__long {
+    display: none;
+  }
+}
+.brouillon-actif [data-bloc-brouillon] {
+  outline: 1px dashed var(--trait);
+  outline-offset: 3px;
+  caret-color: var(--cobalt);
+  cursor: text;
+}
+.brouillon-actif [data-bloc-brouillon]:hover {
+  outline-color: var(--cobalt);
+}
+.brouillon-actif [data-bloc-brouillon]:focus {
+  outline: 2px solid var(--cobalt);
+}
+/* Un texte qu'on allonge ne doit pas déborder de la page, même s'il ne devait pas se couper. */
+.brouillon-actif [data-bloc-brouillon] .insecable {
+  white-space: normal;
+}
+.brouillon-actif .retouche {
+  background: var(--surligneur);
+  box-shadow: 0 0 0 3px var(--surligneur);
+}
+/* En entrant en brouillon, les pointillés se posent l'un après l'autre, du haut de
+   la page vers le bas : on voit ce qui est devenu modifiable. */
+@media (prefers-reduced-motion: no-preference) {
+  .brouillon-actif [data-bloc-brouillon] {
+    animation: pointilles-poses 500ms calc(var(--rang-brouillon, 0) * 35ms) var(--courbe) backwards;
+  }
+  .brouillon:not([hidden]) {
+    animation: barre-monte 320ms var(--courbe);
+  }
+}
+@keyframes pointilles-poses {
+  from {
+    outline-color: transparent;
+    outline-offset: 12px;
+  }
+}
+@keyframes barre-monte {
+  from {
+    transform: translateY(100%);
+  }
+}
+/* Le panneau « Proposer » : chaque passage, barré puis réécrit. */
+.proposition__liste {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.5rem;
+}
+.proposition__liste li + li {
+  margin-block-start: 0.75rem;
+}
+.proposition__liste del,
+.proposition__liste ins {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.95rem;
+}
+.proposition__liste del {
+  color: var(--encre);
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 2px;
+  background: var(--quadrillage);
+}
+.proposition__liste ins {
+  text-decoration: none;
+  background: var(--surligneur);
+}
+.proposition__etapes {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+.proposition__etapes li + li {
+  margin-block-start: 1.25rem;
+}
+.proposition__etapes p {
+  margin-block-end: 0.6rem;
+}
+.proposition .bouton-modifier {
+  font-family: var(--titre);
+  font-size: 0.95rem;
+}
+.proposition__etapes .reutiliser__actions {
+  margin-block-start: 0;
+}
+
 /* Licences en clair : cinq questions par licence, une réponse écrite (jamais la couleur seule). */
 .legende-droits {
   list-style: none;

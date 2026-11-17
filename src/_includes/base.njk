@@ -26,6 +26,7 @@
       une même variable sans se gêner), et ils s'exécutent après le chargement de la page. #}
   <script type="module" src="/assets/js/reutiliser.js"></script>
   <script type="module" src="/assets/js/demonter.js"></script>
+  <script type="module" src="/assets/js/brouillon.js"></script>
 </head>
 <body class="{{ classePage or 'page' }}">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -160,6 +161,68 @@
     <p class="reutiliser__etat" role="status"></p>
   </section>
   {%- endif %}
+
+  {#- Le mode brouillon (assets/js/brouillon.js) : « Modifier » rend d'abord le texte
+      modifiable ici même, sans compte. Les changements restent dans le navigateur ;
+      le panneau « Proposer » les met en forme pour les transmettre au groupe.
+      Sans JavaScript, « Modifier » mène directement à l'éditeur de la forge. #}
+  <section class="brouillon" aria-labelledby="titre-brouillon" data-brouillon
+    data-ticket="{{ site.forge }}/{{ site.depot }}/-/issues/new"
+    data-titre="{{ title or site.titre }}"
+    data-source="{{ cheminSource }}" hidden>
+    <div class="brouillon__texte">
+      <h2 id="titre-brouillon">Brouillon</h2>
+      <p class="brouillon__aide">Rien n'est envoyé ni enregistré tant que vous ne le proposez pas.</p>
+      <p class="brouillon__compte" aria-live="polite">Cliquez dans le texte pour le modifier.</p>
+    </div>
+    <div class="brouillon__actions">
+      <button type="button" class="bouton-modifier" popovertarget="proposition" data-proposer disabled>
+        {{ "src/assets/icons/send.svg" | svgEnLigne | safe }}
+        <span>Proposer<span class="brouillon__long"> mes changements</span></span>
+      </button>
+      <button type="button" class="bouton-secondaire" data-quitter>
+        {{ "src/assets/icons/x.svg" | svgEnLigne | safe }}
+        <span>Quitter<span class="brouillon__long"> le brouillon</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="proposition" class="reutiliser proposition" popover aria-labelledby="titre-proposition">
+    <div class="reutiliser__entete">
+      <h2 id="titre-proposition">Proposer vos changements</h2>
+      <button type="button" class="bouton-secondaire bouton-fermer" popovertarget="proposition" popovertargetaction="hide">
+        {{ "src/assets/icons/x.svg" | svgEnLigne | safe }}
+        <span>Fermer</span>
+      </button>
+    </div>
+    <p>Vos changements n'existent que dans votre navigateur. Pour qu'ils arrivent sur le site, transmettez-les au groupe&nbsp;: il les relira avant de les publier.</p>
+    <h3>Vos changements</h3>
+    <ol class="proposition__liste" data-liste-changements></ol>
+    <h3>Les transmettre</h3>
+    <ol class="proposition__etapes">
+      <li>
+        <p><strong>Le plus simple&nbsp;: un ticket sur {{ site.nomForge }}.</strong> Vos changements y sont déjà écrits, il reste à valider. Il faut un compte {{ site.nomForge }}, gratuit.</p>
+        <a class="bouton-modifier" href="{{ site.forge }}/{{ site.depot }}/-/issues/new" target="_blank" rel="noopener" data-lien-ticket>
+          {{ "src/assets/icons/send.svg" | svgEnLigne | safe }}
+          <span>Ouvrir le ticket<span class="visuellement-masque"> (s'ouvre dans un nouvel onglet)</span></span>
+        </a>
+      </li>
+      <li>
+        <p><strong>Ou gardez-les</strong> pour les envoyer autrement, ou les reporter vous-même dans le fichier source.</p>
+        <div class="reutiliser__actions">
+          <button type="button" class="bouton-secondaire" data-copier-changements>
+            {{ "src/assets/icons/copy.svg" | svgEnLigne | safe }}
+            <span>Copier mes changements</span>
+          </button>
+          <a class="bouton-secondaire" href="{{ lienModifier }}" target="_blank" rel="noopener">
+            {{ "src/assets/icons/pencil.svg" | svgEnLigne | safe }}
+            <span>Modifier le fichier source<span class="visuellement-masque"> (s'ouvre dans un nouvel onglet)</span></span>
+          </a>
+        </div>
+      </li>
+    </ol>
+    <p class="reutiliser__etat" role="status"></p>
+  </section>
 
   <footer class="pied">
     <p>Textes sous {{ site.licenceContenu }}, code sous licence {{ site.licenceCode }}. Polices, icônes et illustrations : voir le <a href="/colophon/">colophon</a>. Ce que chaque licence vous autorise : <a href="/licences/">les licences en clair</a>.</p>

@@ -95,32 +95,45 @@ function apporter({ selecteur, dx, dy, rotation, couleur }) {
   return { animPiece, animCurseur, curseur };
 }
 
+const montages = [];
+let termine = false;
+
+// Fin du montage : on rend la planche à ses styles ordinaires, dans la même image.
+function terminer() {
+  if (termine) return;
+  termine = true;
+  racine.classList.remove("montage-en-cours");
+  for (const m of montages) {
+    m.animPiece.cancel();
+    m.animCurseur.cancel();
+    m.curseur.remove();
+  }
+}
+
 async function monter() {
   // La feuille se déroule.
-  planche.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], {
+  const deroule = planche.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], {
     duration: DEROULE,
     easing: COURBE,
   });
   await attendre(DEROULE - 150);
 
-  const montages = [];
   for (const [i, p] of PIECES.entries()) {
     if (i > 0) await attendre(ECART_PIECES);
+    if (termine) return; // montage interrompu pendant l'attente
     const m = apporter(p);
     if (m) montages.push(m);
   }
   await Promise.all(montages.map((m) => m.animPiece.finished.catch(() => {})));
   await Promise.all(montages.map((m) => m.animCurseur.finished.catch(() => {})));
-
-  // Fin du montage : on rend la planche à ses styles ordinaires, dans la même image.
-  racine.classList.remove("montage-en-cours");
-  for (const m of montages) {
-    m.animPiece.cancel();
-    m.curseur.remove();
-  }
+  terminer();
+  deroule.cancel();
 }
 
 if (racine.classList.contains("montage-en-cours") && planche && modele) {
+  // Le mode brouillon (assets/js/brouillon.js) interrompt le montage : la planche se
+  // pose d'un coup, pour que son texte puisse être corrigé.
+  document.addEventListener("brouillon:entree", terminer);
   monter();
 } else {
   racine.classList.remove("montage-en-cours");
