@@ -8,6 +8,32 @@ permalink: /ia/
 
 <p class="chapeau">Vous pouvez lire ce site, le copier, le modifier et le republier, selon sa licence. Nous demandons en revanche qu'il ne serve pas à entraîner des modèles d'intelligence artificielle. Cette page dit comment nous le demandons, et pourquoi la demande ne suffit pas.</p>
 
+{#- La scène des robots (assets/js/robots.js) : les robots déclarés lisent le fichier
+    robots.txt et repartent ; un robot qui l'ignore entre quand même. Sans animation,
+    la scène montre l'état final : les robots déclarés arrêtés devant la barrière,
+    l'intrus dans le site. #}
+<figure class="scene-robots" data-scene-robots>
+  <div class="scene-robots__piste" aria-hidden="true">
+    <span class="scene-robots__zone scene-robots__zone--web">Le web</span>
+    <span class="scene-robots__zone scene-robots__zone--site">Ce site</span>
+    <span class="scene-robots__barriere"><span class="scene-robots__panneau">robots.txt</span></span>
+    {%- for robot in robotsIA.slice(0, 3) %}
+    <span class="robot robot--refuse" style="--rang: {{ loop.index0 }}">
+      <span class="robot__refus">Disallow: /</span>
+      {{ "src/assets/icons/bot.svg" | svgEnLigne | safe }}
+      <span class="robot__nom">{{ robot.agent }}</span>
+    </span>
+    {%- endfor %}
+    <span class="robot robot--intrus" style="--rang: 3">
+      {{ "src/assets/icons/bot.svg" | svgEnLigne | safe }}
+      <span class="robot__nom">Un robot qui ne lit pas le fichier</span>
+    </span>
+  </div>
+  <figcaption>Les robots déclarés lisent le fichier <code>robots.txt</code> et repartent. Un robot qui ne le lit pas entre quand même : c'est une demande, pas un verrou.</figcaption>
+  <button type="button" class="bouton-secondaire scene-robots__rejouer" data-rejouer hidden>Rejouer</button>
+</figure>
+<script type="module" src="/assets/js/robots.js"></script>
+
 <h2>Ce que nous déclarons</h2>
 
 <p>Le fichier <a href="/robots.txt"><code>robots.txt</code></a>, placé à la racine du site, s'adresse aux robots qui parcourent le web. Il ferme le site aux robots suivants, dont le rôle est de collecter des contenus pour l'entraînement des IA :</p>

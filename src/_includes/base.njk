@@ -22,8 +22,10 @@
   {#- Signale que JavaScript fonctionne : la nomenclature peut alors se replier.
       Sans JavaScript, elle reste affichée en permanence. #}
   <script>document.documentElement.classList.add("js");</script>
-  <script src="/assets/js/reutiliser.js" defer></script>
-  <script src="/assets/js/demonter.js" defer></script>
+  {#- Des modules : chaque script a sa propre portée (deux scripts peuvent déclarer
+      une même variable sans se gêner), et ils s'exécutent après le chargement de la page. #}
+  <script type="module" src="/assets/js/reutiliser.js"></script>
+  <script type="module" src="/assets/js/demonter.js"></script>
 </head>
 <body class="{{ classePage or 'page' }}">
   <a class="evitement" href="#contenu">Aller au contenu</a>

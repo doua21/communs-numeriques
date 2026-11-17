@@ -696,6 +696,127 @@ strong {
   padding-block: 0.2rem;
 }
 
+/* Ce site et l'IA : la scène des robots. À gauche le web, à droite le site, entre les
+   deux une barrière en pointillés, parce que robots.txt est une demande et non un verrou.
+   Position finale (sans animation) : les robots déclarés arrêtés devant la barrière,
+   l'intrus dans le site. assets/js/robots.js les fait arriver depuis la gauche. */
+.scene-robots {
+  margin: 2rem 0 2.5rem;
+}
+.scene-robots__piste {
+  position: relative;
+  height: 15.5rem;
+  overflow: hidden;
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  border: 2px solid var(--encre);
+}
+.scene-robots__zone {
+  position: absolute;
+  top: 0.5rem;
+  font-family: var(--titre);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.scene-robots__zone--web {
+  left: 0.75rem;
+}
+.scene-robots__zone--site {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  padding: 0.5rem 0.75rem;
+  text-align: right;
+  background: rgb(42 62 208 / 0.08);
+}
+.scene-robots__barriere {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 58%;
+  border-inline-start: 3px dashed var(--encre);
+}
+.scene-robots__panneau {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.5rem;
+  background: var(--surligneur);
+  border: 2px solid var(--encre);
+  font-family: var(--texte);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.robot {
+  position: absolute;
+  top: calc(2.25rem + var(--rang) * 3.1rem);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--encre);
+}
+.robot svg {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.robot__nom {
+  padding: 0.05rem 0.45rem;
+  background: var(--papier);
+  border: 2px solid var(--encre);
+  font-family: var(--titre);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Les robots déclarés s'arrêtent devant la barrière. */
+.robot--refuse {
+  right: calc(42% + 0.9rem);
+}
+.robot__refus {
+  position: absolute;
+  right: calc(100% + 0.4rem);
+  padding: 0.05rem 0.4rem;
+  background: var(--encre);
+  color: var(--papier);
+  font-family: var(--texte);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+/* L'intrus est entré. */
+.robot--intrus {
+  left: calc(58% + 1.25rem);
+}
+.robot--intrus .robot__nom {
+  max-width: 10rem;
+  white-space: normal;
+  line-height: 1.2;
+  background: var(--surligneur);
+}
+.scene-robots figcaption {
+  margin-block-start: 0.75rem;
+  font-size: 1rem;
+}
+.scene-robots__rejouer[hidden] {
+  display: none;
+}
+.scene-robots__rejouer {
+  margin-block-start: 0.75rem;
+}
+/* Avant le départ de l'animation, les robots attendent hors champ. Filet de sécurité :
+   si le script ne se charge pas, ils réapparaissent à leur position finale. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .scene-robots:not(.en-scene) .robot {
+    opacity: 0;
+    animation: filet-de-securite 0s 4s forwards;
+  }
+}
+
 /* Ce que coûte ce site */
 .comptes__montant {
   text-align: right;
