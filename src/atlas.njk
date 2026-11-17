@@ -39,7 +39,7 @@ permalink: /atlas/
       <tr>
         <th scope="row">{{ nomPayeur }}</th>
         {%- for cleLicence, nomLicence in atlas.carte.licences %}
-        <td>
+        <td data-licence="{{ nomLicence }}">
           <ul class="carte__points">
             {%- for cas in atlas.cas %}{% if cas.carte.payeur == clePayeur and cas.carte.licence == cleLicence %}
             <li data-murs="{{ cas.murs | join(' ') }}"><a href="#cas-{{ cas.nom | slugify }}">{{ cas.nom }}</a></li>

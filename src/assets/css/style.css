@@ -1195,12 +1195,13 @@ button.bouton-modifier {
 .carte__points {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.75rem 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.carte__points li {
+.carte__points li,
+.texte .carte__points li + li {
   margin: 0;
 }
 .carte__points li[hidden] {
@@ -1248,33 +1249,21 @@ button.bouton-modifier {
     background: var(--surligneur);
   }
 }
-/* Sur petit écran, le nom de chaque ligne passe en bandeau au-dessus de ses trois cases :
-   les colonnes gagnent toute la largeur, et les noms des cas tiennent sans se couper. */
+/* Sur petit écran, trois colonnes ne laisseraient pas aux noms une taille lisible : la
+   carte se lit en lignes. Sous chaque payeur, une ligne par licence, son nom à gauche,
+   ses cas à droite. Les cases vides (ou vidées par le filtre) disparaissent. */
 @media (max-width: 40rem) {
   .carte,
-  .carte :is(thead, tbody) {
+  .carte :is(thead, tbody, tr) {
     display: block;
   }
-  .carte tr {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .carte thead td {
+  .carte thead {
     display: none;
   }
-  .carte th {
-    font-size: 0.75rem;
-  }
-  .carte thead th {
-    padding: 0.5rem 0.4rem;
-  }
-  .carte thead th:first-of-type,
-  .carte tbody td:first-of-type {
-    border-inline-start: 0;
-  }
   .carte tbody th {
-    grid-column: 1 / -1;
-    padding: 0.35rem 0.5rem;
+    display: block;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.95rem;
     border-inline-end: 0;
     border-block-end: 1px dashed var(--trait);
   }
@@ -1285,25 +1274,30 @@ button.bouton-modifier {
     border-block-start: 2px solid var(--encre);
   }
   .carte tbody td {
-    padding: 0.4rem 0.2rem;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: start;
+    padding: 0.5rem 0.6rem;
+    border-inline-start: 0;
   }
-  /* Sans le point jaune, le nom a toute la place ; il ne se coupe qu'en dernier recours. */
-  .carte__points li,
-  .carte__points a {
-    max-width: 100%;
+  .carte tbody td::before {
+    content: attr(data-licence);
+    padding-block-start: 0.35rem;
+    font-family: var(--titre);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
   }
-  .carte__points a {
-    padding-inline: 0.35rem;
-    font-size: 0.68rem;
-    overflow-wrap: anywhere;
+  .carte tbody td + td {
+    border-block-start: 1px dashed var(--quadrillage);
   }
-  .carte__points a::before {
+  .carte tbody td:not(:has(li:not([hidden]))) {
     display: none;
   }
-}
-@media (max-width: 23.5rem) {
-  .carte__points a {
-    font-size: 0.62rem;
+  /* Si la ligne entière est vide, son payeur s'efface aussi. */
+  .carte tbody tr:not(:has(li:not([hidden]))) {
+    display: none;
   }
 }
 .atlas {
@@ -2068,4 +2062,26 @@ button.bouton-modifier {
     border: 0;
     padding: 0;
   }
+}
+
+/* Cibles tactiles : un lien seul sur sa ligne doit offrir au moins 44 px de haut au doigt.
+   La zone cliquable déborde du lien, sans rien changer à la mise en page ni au surlignage.
+   Les liens pris dans une phrase en sont dispensés : on ne les espace pas pour autant. */
+.bandeau__titre {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.bandeau__nav a {
+  min-width: 44px;
+  justify-content: center;
+}
+:is(.sommaire a, .suite a, .historique a, .payeur__source a, .licence-claire__liens a, .registre td a, .carte__points a, .cas__liens a, .cas__fiche a, .pied p > a:only-child) {
+  position: relative;
+}
+:is(.sommaire a, .suite a, .historique a, .payeur__source a, .licence-claire__liens a, .registre td a, .carte__points a, .cas__liens a, .cas__fiche a, .pied p > a:only-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: min(0px, calc(50% - 22px));
 }
