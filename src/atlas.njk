@@ -19,9 +19,43 @@ permalink: /atlas/
   <p class="atlas-filtre__compte" role="status"></p>
 </div>
 
+{#- La carte : chaque cas est placé selon sa licence (colonnes) et selon qui le paie
+    (lignes). C'est un tableau, pour rester lisible sans la vue : chaque case liste
+    les cas qu'elle contient. Le filtre fait glisser les points restants
+    (assets/js/atlas.js). La position de chaque cas se règle dans atlas.json (champ carte). #}
+<div class="carte-atlas">
+  <p class="carte__titre" id="titre-carte">La carte : sous quelle licence, et qui paie</p>
+  <table class="carte" aria-labelledby="titre-carte">
+    <thead>
+      <tr>
+        <td></td>
+        {%- for cle, nom in atlas.carte.licences %}
+        <th scope="col">{{ nom }}</th>
+        {%- endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for clePayeur, nomPayeur in atlas.carte.payeurs %}
+      <tr>
+        <th scope="row">{{ nomPayeur }}</th>
+        {%- for cleLicence, nomLicence in atlas.carte.licences %}
+        <td>
+          <ul class="carte__points">
+            {%- for cas in atlas.cas %}{% if cas.carte.payeur == clePayeur and cas.carte.licence == cleLicence %}
+            <li data-murs="{{ cas.murs | join(' ') }}"><a href="#cas-{{ cas.nom | slugify }}">{{ cas.nom }}</a></li>
+            {%- endif %}{% endfor %}
+          </ul>
+        </td>
+        {%- endfor %}
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+
 <ol class="atlas">
   {%- for cas in atlas.cas %}
-  <li class="cas" data-murs="{{ cas.murs | join(' ') }}">
+  <li class="cas" id="cas-{{ cas.nom | slugify }}" data-murs="{{ cas.murs | join(' ') }}">
     <h2 class="cas__nom">{{ cas.nom }}</h2>
     <p class="cas__origine">{{ cas.auteurs }}{% if cas.annee %}, {{ cas.annee }}{% endif %}{% if cas.lieu %}, {{ cas.lieu }}{% endif %}</p>
     <p>{{ cas.quoi }}</p>
@@ -56,7 +90,7 @@ permalink: /atlas/
 
 <h2>Ajouter un cas</h2>
 
-<p>Vous connaissez un projet qui manque ? Les cas sont rangés dans un seul fichier, <code>src/_data/atlas.json</code>. <a href="{{ site.forge }}/{{ site.depot }}/-/edit/{{ site.branche }}/src/_data/atlas.json">Modifiez-le sur {{ site.nomForge }}</a> en recopiant un cas existant, puis proposez votre modification.</p>
+<p>Vous connaissez un projet qui manque ? Les cas sont rangés dans un seul fichier, <code>src/_data/atlas.json</code>. <a href="{{ site.forge }}/{{ site.depot }}/-/edit/{{ site.branche }}/src/_data/atlas.json">Modifiez-le sur {{ site.nomForge }}</a> en recopiant un cas existant, puis proposez votre modification. Le champ <code>carte</code> place le cas sur la carte : sa licence (<code>aucune</code>, <code>propre</code> ou <code>libre</code>) et qui le paie (<code>communaute</code>, <code>public</code>, <code>entreprise</code> ou <code>inconnu</code>).</p>
 
 <p>Une règle : ne remplissez la licence et le financement qu'avec ce qu'une source dit vraiment, et donnez cette source. Si vous ne trouvez pas la licence, écrivez « Non précisée ». Un projet qui se dit « open source » sans nommer sa licence, c'est aussi une information.</p>
 

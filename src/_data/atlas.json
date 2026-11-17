@@ -4,9 +4,23 @@
     "technique": "La technique",
     "ia": "L'IA"
   },
+  "carte": {
+    "licences": {
+      "aucune": "Aucune licence, ou non précisée",
+      "propre": "Conditions propres",
+      "libre": "Licence libre"
+    },
+    "payeurs": {
+      "communaute": "Sa communauté : dons, abonnements, bénévolat",
+      "public": "De l'argent public",
+      "entreprise": "Une entreprise",
+      "inconnu": "Nos sources ne le disent pas"
+    }
+  },
   "cas": [
     {
       "nom": "Autoprogettazione",
+      "carte": { "licence": "aucune", "payeur": "entreprise" },
       "auteurs": "Enzo Mari",
       "annee": 1974,
       "lieu": "Italie",
@@ -19,6 +33,7 @@
     },
     {
       "nom": "Velvetyne",
+      "carte": { "licence": "libre", "payeur": "communaute" },
       "auteurs": "Velvetyne Type Foundry",
       "annee": 2010,
       "lieu": "France",
@@ -31,6 +46,7 @@
     },
     {
       "nom": "Poly Haven",
+      "carte": { "licence": "libre", "payeur": "communaute" },
       "auteurs": "Poly Haven",
       "lieu": "International",
       "quoi": "Une bibliothèque de modèles 3D, de textures et d'environnements HDRI.",
@@ -42,6 +58,7 @@
     },
     {
       "nom": "Lucide",
+      "carte": { "licence": "libre", "payeur": "communaute" },
       "auteurs": "Communauté Lucide",
       "lieu": "International",
       "quoi": "Une bibliothèque d'icônes, utilisée sur ce site.",
@@ -53,6 +70,7 @@
     },
     {
       "nom": "Google Fonts",
+      "carte": { "licence": "libre", "payeur": "entreprise" },
       "auteurs": "Google et de nombreux dessinateurs de caractères",
       "annee": 2010,
       "lieu": "International",
@@ -65,6 +83,7 @@
     },
     {
       "nom": "WikiHouse",
+      "carte": { "licence": "aucune", "payeur": "public" },
       "auteurs": "Open Systems Lab",
       "annee": 2011,
       "lieu": "Royaume-Uni",
@@ -77,6 +96,7 @@
     },
     {
       "nom": "OpenStructures",
+      "carte": { "licence": "aucune", "payeur": "inconnu" },
       "auteurs": "Thomas Lommée",
       "lieu": "Belgique",
       "quoi": "Un système de construction modulaire où chacun conçoit pour chacun, à partir d'une grille commune de 4 × 4 cm.",
@@ -88,6 +108,7 @@
     },
     {
       "nom": "Penpot",
+      "carte": { "licence": "libre", "payeur": "entreprise" },
       "auteurs": "Kaleidos",
       "lieu": "Espagne",
       "quoi": "Un logiciel libre de design d'interfaces et de prototypage, alternative à Figma.",
@@ -99,6 +120,7 @@
     },
     {
       "nom": "CocoMaterial",
+      "carte": { "licence": "propre", "payeur": "entreprise" },
       "auteurs": "Esther Moreno, Kaleidos",
       "lieu": "Espagne",
       "quoi": "Des illustrations inclusives, utilisées sur ce site.",
@@ -110,6 +132,7 @@
     },
     {
       "nom": "OpenFisca",
+      "carte": { "licence": "libre", "payeur": "public" },
       "auteurs": "Centre d'analyse stratégique, puis Etalab et une communauté de contributeurs",
       "annee": 2011,
       "lieu": "France",

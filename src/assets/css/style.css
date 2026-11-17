@@ -888,6 +888,177 @@ strong {
 .atlas-filtre__compte {
   margin-block-start: 0.75rem;
 }
+/* La carte : un plan quadrillé. Les colonnes vont de la licence la plus floue à la
+   plus libre, les lignes disent qui paie. Chaque cas y est un point, lien vers sa fiche. */
+.carte-atlas {
+  margin-block: 0 2.5rem;
+}
+.carte {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  border: 2px solid var(--encre);
+}
+.carte__titre {
+  margin-block: 0 0.75rem;
+  font-family: var(--titre);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: start;
+}
+.carte th {
+  font-family: var(--titre);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+  vertical-align: top;
+  background: var(--papier);
+}
+.carte thead th {
+  padding: 0.6rem 0.6rem 0.5rem;
+  border-block-end: 2px solid var(--encre);
+  border-inline-start: 1px dashed var(--trait);
+}
+/* La flèche de l'axe : de la licence la plus floue à la plus libre. */
+.carte thead th:last-child {
+  background: linear-gradient(90deg, var(--papier), rgb(42 62 208 / 0.12));
+}
+.carte thead td {
+  width: 9.5rem;
+  border-block-end: 2px solid var(--encre);
+}
+.carte tbody th {
+  padding: 0.6rem;
+  border-inline-end: 2px solid var(--encre);
+}
+.carte tbody tr + tr > * {
+  border-block-start: 1px dashed var(--trait);
+}
+.carte tbody td {
+  padding: 0.5rem;
+  vertical-align: top;
+  border-inline-start: 1px dashed var(--trait);
+}
+.carte__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.carte__points li {
+  margin: 0;
+}
+.carte__points li[hidden] {
+  display: none;
+}
+.carte__points a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.4rem;
+  font-family: var(--titre);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--papier);
+  text-decoration: none;
+  background: var(--cobalt);
+  border-radius: 1rem;
+  transition:
+    transform var(--duree) var(--courbe),
+    box-shadow var(--duree) var(--courbe);
+}
+/* Le point lui-même, avant le nom. */
+.carte__points a::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--surligneur);
+  border-radius: 50%;
+}
+.carte__points a:hover,
+.carte__points a:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--soulevee);
+}
+/* La fiche atteinte depuis la carte est surlignée un instant. */
+.cas:target {
+  scroll-margin-block-start: 1.5rem;
+  animation: cas-atteint 1.6s var(--courbe);
+}
+@keyframes cas-atteint {
+  from {
+    background: var(--surligneur);
+  }
+}
+/* Sur petit écran, le nom de chaque ligne passe en bandeau au-dessus de ses trois cases :
+   les colonnes gagnent toute la largeur, et les noms des cas tiennent sans se couper. */
+@media (max-width: 40rem) {
+  .carte,
+  .carte :is(thead, tbody) {
+    display: block;
+  }
+  .carte tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .carte thead td {
+    display: none;
+  }
+  .carte th {
+    font-size: 0.75rem;
+  }
+  .carte thead th {
+    padding: 0.5rem 0.4rem;
+  }
+  .carte thead th:first-of-type,
+  .carte tbody td:first-of-type {
+    border-inline-start: 0;
+  }
+  .carte tbody th {
+    grid-column: 1 / -1;
+    padding: 0.35rem 0.5rem;
+    border-inline-end: 0;
+    border-block-end: 1px dashed var(--trait);
+  }
+  .carte tbody tr + tr > * {
+    border-block-start: 0;
+  }
+  .carte tbody tr + tr {
+    border-block-start: 2px solid var(--encre);
+  }
+  .carte tbody td {
+    padding: 0.4rem 0.2rem;
+  }
+  /* Sans le point jaune, le nom a toute la place ; il ne se coupe qu'en dernier recours. */
+  .carte__points li,
+  .carte__points a {
+    max-width: 100%;
+  }
+  .carte__points a {
+    padding-inline: 0.35rem;
+    font-size: 0.68rem;
+    overflow-wrap: anywhere;
+  }
+  .carte__points a::before {
+    display: none;
+  }
+}
+@media (max-width: 23.5rem) {
+  .carte__points a {
+    font-size: 0.62rem;
+  }
+}
 .atlas {
   list-style: none;
   margin: 0;
