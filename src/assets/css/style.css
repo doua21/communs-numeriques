@@ -568,7 +568,77 @@ strong {
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
+/* Le tampon : posé de travers sur le coin de la mention, comme sur un document
+   certifié conforme. L'encre est le cobalt, en trait plein, sans dégradé. */
+.reutiliser__feuillet {
+  position: relative;
+}
+.tampon {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0.3rem 0.7rem 0.35rem;
+  font-family: var(--titre);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cobalt);
+  text-align: center;
+  /* Comme une encre : le texte de la mention reste lisible sous le tampon. */
+  mix-blend-mode: multiply;
+  border: 3px solid var(--cobalt);
+  border-radius: 0.4rem;
+  outline: 1px solid var(--cobalt);
+  outline-offset: -6px;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.tampon[hidden] {
+  display: none;
+}
+.tampon__ligne {
+  font-size: 0.8rem;
+}
+.tampon__licence {
+  font-size: 1.05rem;
+}
+/* Le coup de tampon : il arrive d'au-dessus de la feuille, s'écrase, et la mention
+   tressaille sous le choc. */
+@media (prefers-reduced-motion: no-preference) {
+  .tampon.frappe {
+    animation: coup-de-tampon 480ms cubic-bezier(0.3, 0, 0.4, 1) both;
+  }
+  .reutiliser__feuillet:has(.tampon.frappe) .reutiliser__mention {
+    animation: choc-du-tampon 260ms 230ms ease-out;
+  }
+}
+@keyframes coup-de-tampon {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.9);
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(0.94);
+  }
+  70% {
+    transform: rotate(-7deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+@keyframes choc-du-tampon {
+  30% {
+    transform: translateY(2px);
+  }
+}
 .reutiliser__actions {
+  margin-block-start: 1.75rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;

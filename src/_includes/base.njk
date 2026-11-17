@@ -140,7 +140,13 @@
     <p>Cette page est sous <a href="/licences/#licence-{{ annotationTexte.licence }}">{{ licences[annotationTexte.licence] or annotationTexte.licence }}</a>. Lisez ses conditions avant de la reprendre.</p>
     {%- endif %}
     <h3>La mention à reproduire</h3>
-    <p class="reutiliser__mention" id="mention-source">«&nbsp;{{ title or site.titre }}&nbsp;», par {{ annotationTexte.auteurs | titulaires }}. Source&nbsp;: {{ urlPage }}. Licence&nbsp;: {% if estCcBySa %}{{ site.licenceContenu }} (https://creativecommons.org/licenses/by-sa/4.0/deed.fr){% else %}{{ licences[annotationTexte.licence] or annotationTexte.licence }}{% endif %}.</p>
+    {#- Le tampon s'imprime sur la mention quand on la copie (assets/js/reutiliser.js) :
+        la copie emporte sa source et sa licence. Il est décoratif, la ligne d'état plus
+        bas annonce la copie aux lecteurs d'écran. #}
+    <div class="reutiliser__feuillet">
+      <p class="reutiliser__mention" id="mention-source">«&nbsp;{{ title or site.titre }}&nbsp;», par {{ annotationTexte.auteurs | titulaires }}. Source&nbsp;: {{ urlPage }}. Licence&nbsp;: {% if estCcBySa %}{{ site.licenceContenu }} (https://creativecommons.org/licenses/by-sa/4.0/deed.fr){% else %}{{ licences[annotationTexte.licence] or annotationTexte.licence }}{% endif %}.</p>
+      <p class="tampon" aria-hidden="true" hidden><span class="tampon__ligne">Copié avec sa source</span> <span class="tampon__licence">{{ site.licenceContenu if estCcBySa else (licences[annotationTexte.licence] or annotationTexte.licence) }}</span></p>
+    </div>
     <div class="reutiliser__actions">
       <button type="button" class="bouton-secondaire" data-copier="mention-source" hidden>
         {{ "src/assets/icons/copy.svg" | svgEnLigne | safe }}
