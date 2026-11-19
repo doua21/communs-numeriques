@@ -1,0 +1,53 @@
+# Publication sur GitHub Pages à chaque modification de la branche principale.
+# Équivalent du .gitlab-ci.yml pour le miroir GitHub.
+name: Publication
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Historique complet : le bloc « Qui a fait cette page » compte toutes les versions.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Construire le site
+        env:
+          # Chemin du site sur GitHub Pages : « /communs-num-riques/ » pour un site de projet.
+          CHEMIN_BASE: ${{ steps.pages.outputs.base_path }}/
+          # Adresse publique du site, citée dans la mention « Réutiliser cette page ».
+          URL_SITE: ${{ steps.pages.outputs.base_url }}
+        run: npx @11ty/eleventy
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

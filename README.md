@@ -48,3 +48,5 @@ Le site est publié par GitLab Pages : le fichier `.gitlab-ci.yml` le reconstrui
 4. Attendre la fin du pipeline (menu Build > Pipelines). L'adresse du site s'affiche dans Deploy > Pages.
 
 Le site reste déplaçable : sur Framagit (instance GitLab de Framasoft), le même `.gitlab-ci.yml` fonctionne ; il suffit de changer `forge` dans `src/_data/site.json`.
+
+Un miroir GitHub peut aussi publier le site : le workflow `.github/workflows/pages.yml` fait la même construction avec GitHub Actions. Dans les réglages du dépôt GitHub (Settings > Pages), choisir « GitHub Actions » comme source. Le mode « Deploy from a branch » échoue : il construit le dépôt avec Jekyll, qui ne sait pas lire les gabarits Eleventy.
