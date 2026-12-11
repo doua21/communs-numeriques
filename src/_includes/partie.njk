@@ -5,20 +5,6 @@ layout: base.njk
 
 {{ content | safe }}
 
-<h2>Ce qu'en disent les personnes interrogées</h2>
-{%- set cites = verbatims | dePartie(ordre) %}
-{%- if cites.length %}
-  {%- for v in cites %}
-  <figure class="verbatim">
-    <blockquote><p>{{ v.citation }}</p></blockquote>
-    <figcaption>{{ v.qui }}</figcaption>
-  </figure>
-  {%- endfor %}
-{%- else %}
-<div class="chantier">
-  <p>Aucun verbatim n'est encore rattaché à cette partie. Pour en ajouter un, suivez la marche à suivre de la page <a href="/verbatims/">Verbatims</a>.</p>
-</div>
-{%- endif %}
 
 {%- set precedente = collections.parties | getPreviousCollectionItem(page) %}
 {%- set suivante = collections.parties | getNextCollectionItem(page) %}

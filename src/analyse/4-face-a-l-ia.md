@@ -1,66 +1,79 @@
 ---
-title: Les limites de la réutilisation à l'ère de l'IA
+title: La réutilisation des ressources de design à l'ère de l'IA
 description: Partager son travail, est-ce encore pouvoir encadrer sa réutilisation pour entraîner une IA ?
 ordre: 4
 permalink: /analyse/face-a-l-ia/
 ---
 
-<p class="chapeau">Lorsqu'un designer partage une création dans une logique de commun, peut-il anticiper et contrôler sa réutilisation dans l'entraînement d'une intelligence artificielle&#8239;? Nous abordons la question par la faille des licences.</p>
+<p>Nous avons vu que le design libre repose sur la mise à disposition de ressources que chacun peut consulter, utiliser, modifier et redistribuer, selon les conditions de leurs licences.</p>
 
-<p>Le design libre repose sur la mise à disposition de ressources que chacun peut consulter, utiliser, modifier et redistribuer, selon les conditions de leurs licences. Cette ouverture implique aussi que les ressources circulent au-delà des communautés qui les ont produites. Avec le développement de l'intelligence artificielle générative, les possibilités de réutilisation prennent une nouvelle dimension&#8239;: les créations graphiques, typographies, illustrations ou modèles 3D peuvent être intégrés à des jeux de données utilisés pour entraîner des modèles.</p>
+<p>Cependant, l'ouverture de ces ressources implique également qu'elles puissent circuler au-delà des communautés qui les ont produites. Avec le développement de l'intelligence artificielle générative, les possibilités de réutilisation prennent une nouvelle dimension : les créations graphiques, typographies, illustrations ou modèles 3D peuvent être intégrés à des jeux de données utilisés pour entraîner des modèles d'IA.</p>
 
-## Les licences libres face à l'IA
+<p>Cette évolution soulève une question : les conditions de partage prévues par les licences libres permettent-elles réellement d'encadrer ces nouveaux usages ?</p>
 
-<p>Les licences libres (Creative Commons, OFL, CC0…) autorisent différentes formes de réutilisation, chacune à ses conditions. Elles ont été pensées pour encadrer le partage et la réutilisation des créations entre humains. Leur application aux usages de l'intelligence artificielle soulève des questions nouvelles.</p>
+<p>Les ressources de design partagées peuvent être consultées, modifiées et réutilisées selon les conditions de leur licence. Elles peuvent aussi être intégrées à des projets qui dépassent leur usage initial.</p>
 
-<p>Certaines licences autorisent les usages commerciaux, d'autres les limitent. Les conditions applicables à l'utilisation d'une ressource doivent donc être vérifiées dans sa licence, et ces conditions ne disent rien, à elles seules, de ce que deviennent les fichiers une fois intégrés à un système d'entraînement. Trois questions se posent&#8239;:</p>
+<p>Les systèmes d'intelligence artificielle générative ajoutent une possibilité de réutilisation : des images et d'autres contenus peuvent être intégrés à des jeux de données utilisés pour entraîner des modèles. Cette partie étudie les conditions de cette réutilisation.</p>
 
-<ul>
-  <li>dans quelle mesure les créations peuvent-elles être utilisées pour entraîner des modèles&#8239;?</li>
-  <li>les conditions initiales de partage permettent-elles d'encadrer ces nouveaux usages&#8239;?</li>
-  <li>que deviennent les ressources une fois intégrées à ces systèmes&#8239;?</li>
-</ul>
+<h2>4.1. Les licences libres face à l'IA</h2>
 
-### L'exemple des polices de Velvetyne
+<h3>Observation 1. Des licences définissent différentes conditions de réutilisations.</h3>
 
-<p><a href="https://velvetyne.fr">Velvetyne</a> est une fonderie typographique indépendante qui met à disposition des polices sous licences libres, dont certaines sous licence OFL. Cette licence autorise l'utilisation des polices dans des créations personnelles et commerciales, et prévoit des conditions particulières pour leur modification et leur redistribution.</p>
+<p>Les licences Creative Commons et la SIL Open Font License (OFL) définissent les conditions dans lesquelles une ressource peut être utilisée, modifiée ou redistribuée. CC0 permet, quant à lui, de renoncer aux droits dans la mesure prévue par la loi.</p>
 
-<p>Cet exemple permet d'étudier les conditions de réutilisation d'une ressource graphique. Il ne permet pas d'affirmer que ces polices ont été utilisées pour entraîner un modèle d'IA&#8239;: ce que nous observons, c'est ce que la licence autorise ou encadre, pas ce qui a eu lieu.</p>
+<p>Ces conditions varient selon les licences. Certaines autorisent les usages commerciaux, tandis que d'autres les limitent. Les conditions applicables à l'utilisation d'une ressource doivent donc être vérifiées dans sa licence.</p>
 
-### Les ressources intégrées aux jeux de données d'entraînement
+<h3>Exemple: les polices de caractères de Velvetyne</h3>
+
+<p>Velvetyne met à disposition des polices de caractères sous licences libres, dont certaines sous licence OFL. Cette licence autorise l'utilisation des polices dans des créations personnelles et commerciales. Elle prévoit aussi des conditions particulières pour leur modification et leur redistribution.</p>
+
+<p>Cet exemple permet d'étudier les conditions de réutilisation d'une ressource graphique. Il ne permet pas d'affirmer que ces polices ont été utilisées pour entraîner un modèle d'IA.</p>
+
+<h3>Observation 2. Les ressources peuvent être intégrées à des jeux de données utilisés pour entraîner des modèles d'IA.</h3>
 
 <p>Les jeux de données d'entraînement peuvent rassembler des images provenant de différentes sources. Leur utilisation soulève des questions sur l'origine des contenus et les conditions de leur réutilisation.</p>
 
-<p><strong>Le cas de LAION-5B.</strong> Ce jeu de données, publié en 2022 par l'association LAION pour la recherche en IA, rassemble environ 5,85 milliards de paires image-texte collectées sur le web et filtrées à l'aide du modèle CLIP. Il a rendu l'entraînement de modèles à très grande échelle accessible à la recherche ouverte. Il ne constitue pas pour autant une bibliothèque de ressources de design libre&#8239;: il rassemble des références vers des images de toutes origines, soumises à des conditions juridiques variées, et ne permet donc pas d'établir que des créations issues de communautés de design libre y figurent. Il montre en revanche le volume de contenus qui peuvent être réunis pour entraîner un modèle, et comment des créations partagées changent d'usage une fois collectées en masse.</p>
+<h3>Piste étudiée: les CC Signals</h3>
 
-<p><strong>Une piste&#8239;: les CC Signals.</strong> Face aux limites des licences existantes, Creative Commons développe les <a href="https://creativecommons.org/cc-signals/">CC Signals</a>. Cette initiative vise à permettre aux personnes et aux organisations qui gèrent des contenus d'exprimer leurs attentes concernant leur utilisation par les systèmes d'IA, et cherche notamment à introduire une logique de réciprocité&#8239;: des pratiques qui soutiennent aussi les communs dont les ressources sont issues. Les CC Signals ne constituent toutefois pas une licence supplémentaire et ne bloquent pas automatiquement l'utilisation des créations par les IA&#8239;: il s'agit d'une initiative en développement.</p>
+<p>Creative Commons développe les CC Signals, un cadre destiné à permettre aux personnes et aux organisations qui gèrent des contenus d'exprimer leurs attentes concernant leur utilisation par les systèmes d'IA. Cette initiative porte notamment sur la reconnaissance et la contribution aux ressources partagées.</p>
 
-<p>En attendant, ce site exprime son refus avec les moyens disponibles, et en documente les limites&#8239;: voir <a href="/ia/">Ce site et l'IA</a>.</p>
+<p>Les CC Signals sont encore en développement. Ils ne constituent pas une licence Creative Commons supplémentaire.</p>
 
-## Du partage collectif à l'exploitation des créations
+<p><strong>Question soulevée :</strong> dans quelle mesure les licences actuelles encadrent-elles la réutilisation des ressources de design par les systèmes d'IA ?</p>
 
-<p>Les ressources de l'open design sont publiées pour être consultées, réutilisées, modifiées et améliorées collectivement. Selon les licences choisies, elles peuvent donc être reprises dans des produits ou des services commerciaux. L'utilisation commerciale ne constitue pas nécessairement une contradiction avec les principes du libre&#8239;: certaines licences l'autorisent explicitement.</p>
+<h2>4.2. La réutilisation des ressources dans des projets commerciaux.</h2>
 
-<p>Mais une ressource initialement mise en commun pour favoriser la création et la contribution collective peut être réutilisée dans des projets dont les objectifs diffèrent de ceux du collectif qui l'a produite. Avec l'IA générative, cette possibilité change d'échelle&#8239;: les créations ne servent plus seulement de ressources intégrées à un projet, elles deviennent des données d'entraînement pour des modèles capables de produire de nouvelles images.</p>
+<h3>Observation 1. Certaines licences autorisent l’utilisation commerciale des ressources</h3>
 
-<p><strong>Question soulevée&#8239;:</strong> comment préserver la vocation de partage et de contribution collective des ressources issues de l'open design lorsque celles-ci sont réutilisées dans des systèmes commerciaux qui poursuivent des objectifs différents&#8239;?</p>
+<p>Les ressources partagées peuvent être intégrées à des produits ou à des services commerciaux lorsque leur licence l'autorise.</p>
 
-## Une exposition inégale selon le type de design
+<p>L'utilisation commerciale ne dépend donc pas uniquement de l'origine de la ressource, mais aussi des conditions définies par sa licence.</p>
 
-### Les communs esthétiques, les plus exposés
+<p>Une ressource mise à disposition par un collectif peut ainsi être réutilisée dans un projet commercial porté par une autre organisation.</p>
 
-<p>Les communs purement visuels (illustrations, textures, typographies) sont les plus faciles à imiter pour une IA générative, qui produit des résultats probables à partir de ce qu'elle a vu.</p>
+<h3>Observation 2. L'IA élargit l'échelle et la nature de ces réutilisations.</h3>
 
-### Le design des règles, protégé par sa complexité
+<p>Avec l'essor de l'IA générative, les créations peuvent être utilisées non seulement comme des ressources directement intégrées à un projet, mais aussi comme des données servant à entraîner des modèles capables de produire de nouvelles images ou propositions graphiques.</p>
 
-<p>À l'inverse, <a href="https://openfisca.org">OpenFisca</a> traduit la législation fiscale et sociale en code. Ce code est déterministe&#8239;: la même situation donne toujours le même résultat. Un État ne peut pas tolérer qu'une IA « hallucine » le calcul d'un impôt ou d'une aide sociale, si bien que ce type de commun ne peut pas être remplacé directement par une IA générative.</p>
+<h3>Observation 2. Les jeux de données d'IA regroupent des milliards de paires image-texte.</h3>
 
-<p>Reste une question ouverte&#8239;: des IA plus fiables, appuyées sur des règles explicites, pourraient-elles un jour aider des projets aussi exigeants qu'OpenFisca&#8239;?</p>
+<p>LAION-5B est un jeu de données qui rassemble environ 5,85 milliards de paires image-texte. Il a été constitué à partir de contenus trouvés sur le Web et conçu pour la recherche sur les modèles associant images et textes.</p>
 
-## Hypothèse de la partie 4
+<p>Ce jeu de données illustre le volume de contenus pouvant être réunis pour entraîner des modèles d'IA. Il ne constitue pas une bibliothèque de ressources de design libre et ne permet pas d'établir que des créations issues de ces communautés y figurent.</p>
 
-<p>L'ouverture juridique d'une ressource ne garantit pas que ses réutilisations futures s'inscrivent dans la logique collective qui a présidé à sa mise à disposition&#8239;: les conditions de partage ne déterminent pas à elles seules les usages qui en seront faits par la suite.</p>
+<p><strong>Question soulevée :</strong> comment les ressources de design partagées sont-elles réutilisées dans des projets commerciaux et des systèmes d'IA ?</p>
+
+<h3>Hypothèse de la partie 4:</h3>
+
+<p>Les conditions de partage d'une ressource ne déterminent pas à elles seules les usages qui en seront faits par la suite.</p>
 
 <div class="chantier">
-<p>À compléter&#8239;: un exemple concret et documenté de ressource de design réutilisée dans un produit ou un service commercial, et une comparaison des captures (Velvetyne, LAION-5B) à joindre aux paragraphes correspondants.</p>
+<p>Ce qui manque :</p>
 </div>
+
+<ul>
+  <li>Infrastructure technique : Source/Verbatim qui confirme les besoins de stockage, d’hébergement et de téléchargement.</li>
+  <li>Travail humain: ex/verbatim pro sur le temps consacré à la maintenance</li>
+  <li>Dons & subvensions: ex précis financé par ces moyens</li>
+  <li>Réutilisation commerciale: ex concret de ressource de design réutilisée dans un produit ou service commercial.</li>
+</ul>
