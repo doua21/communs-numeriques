@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "citation": "Par exemple sur Osuny, on utilise deux typos, on est vachement fiers de notre coup, l'Inclusive Sans, qui est une typo facilement accessible aux personnes atteintes de troubles dys, […] et l'Adelphe d'Eugénie Bidaut, chez Bye Bye Binary qui est post-binaire et qui est une typo militante queer.",
+    "qui": "Arnaud Levy, développeur et designer chez Noesya",
+    "partie": 1
+  },
+  {
+    "citation": "Hypercomics typiquement fabrique des fichiers HTML et des dossiers avec les images et des dossiers avec les typos. Donc si t'as envie de rajouter de la musique, tu peux pas le faire dans le logiciel, c'est pas grave, tu prends ton HTML, tout est expliqué, comment ça fonctionne, et tu sais à quel endroit tu peux aller mettre ta musique, et avec un peu de JavaScript, tu peux faire beaucoup de trucs.",
+    "qui": "Julien Taquet, designer et mainteneur de Paged.js",
+    "partie": 1
+  },
+  {
+    "citation": "Ce qu'il faut, c'est arriver à fabriquer un système qui est intègre, un système qui est cohérent, symétrique.",
+    "qui": "Arnaud Levy, développeur et designer chez Noesya",
+    "partie": 2
+  },
+  {
+    "citation": "Le logiciel libre, il est ouvert et il est pour tout le monde, sinon il est pas libre.",
+    "qui": "Julien Taquet, designer et mainteneur de Paged.js",
+    "partie": 2
+  },
+  {
+    "citation": "Souvent dans ces projets, il y a zéro designer en fait.",
+    "qui": "Morgane Chevalier, designer stratégique, graphique et UX/UI, spécialisée dans le numérique d'intérêt général, l'open source et les communs numériques",
+    "partie": 2
+  },
+  {
+    "citation": "Les designers pendant très longtemps se sont fait éjecter des logiciels.",
+    "qui": "Julien Taquet, designer et mainteneur de Paged.js",
+    "partie": 2
+  }
+]

@@ -7,30 +7,61 @@ permalink: /analyse/faux-design-libre/
 
 <p class="chapeau">Comment distinguer les ressources réellement appropriables des outils qui en limitent la réutilisation&#8239;? Ce qui compte, c'est ce qu'on peut concrètement en faire : accéder aux fichiers sources, les modifier, créer ce que la ressource n'avait pas prévu.</p>
 
-## Le faux design libre
+<p>Après avoir défini les critères d'un commun, cette partie regarde ce qui permet, en pratique, de s'approprier une ressource de design. Nous étudions d'abord des plateformes qui limitent la modification des ressources, puis des projets qui partagent leurs sources. Enfin, nous regardons ce qui freine la participation des designers aux projets libres.</p>
 
-### Le design en kit
+## Le design en kit : consommer plutôt que fabriquer
 
-Des plateformes comme [Blush](https://blush.design) proposent d'assembler des morceaux d'illustrations comme des briques de construction. C'est pratique, mais le même style visuel finit par se retrouver partout sur internet. Si l'on a besoin d'un dessin que le kit n'a pas prévu, on ne peut pas le créer. On consomme le design au lieu de le fabriquer.
+### L'assemblage de morceaux produit une uniformisation du design
 
-### Les vrais fichiers sont payants
+<p>Des plateformes comme <a href="https://blush.design">Blush</a> proposent d'assembler des morceaux d'illustrations, un peu comme des Lego&#8239;: personnages, poses, vêtements, accessoires. L'utilisateur obtient un visuel sans savoir dessiner, mais il reste dans le cadre prévu&#8239;: s'il a besoin d'un dessin absent du kit, l'outil ne lui permet pas de le créer. Comme de nombreux sites utilisent les mêmes collections, les visuels se ressemblent d'un site à l'autre. L'utilisateur consomme le design, il ne le fabrique pas.</p>
 
-Sur Blush, les images de base se téléchargent gratuitement, mais les fichiers modifiables (au format vectoriel SVG) sont payants. Ce n'est donc pas un design libre. À l'inverse, CocoMaterial fournit toutes ses illustrations directement au format modifiable, pour que chacun puisse s'en emparer. C'est ce que fait ce site : ses illustrations sont des fichiers SVG que vous pouvez télécharger et retoucher.
+<blockquote>
+  <p>« Le style Humaaans se retrouve partout sur le web, dans les sites d'entreprises comme de santé, et reste assez générique. »</p>
+  <p>rigorousthemes.com</p>
+</blockquote>
 
-## Le vrai design libre
+### Les fichiers modifiables ne sont pas toujours accessibles
 
-Le design fonctionne comme un commun quand les fichiers partagés sont des sources : du code, des fichiers de conception. C'est le cas de [Blender Studio](https://studio.blender.org), des dépôts publics sur une forge, ou de l'outil de conception [Penpot](https://penpot.app).
+<p>Sur Blush, les images de base se téléchargent gratuitement. Les fichiers modifiables (SVG) sont payants&#8239;: la ressource est donc gratuite à utiliser telle quelle, mais pas à modifier. Elle ne remplit pas les critères du libre. À l'inverse, <a href="https://cocomaterial.com">CocoMaterial</a> propose ses illustrations en format modifiable&#8239;: chacun peut les adapter et les recomposer. C'est aussi ce que fait ce site, dont les illustrations sont des fichiers SVG que vous pouvez télécharger et retoucher.</p>
 
-Les bibliothèques d'icônes comme [Lucide](https://lucide.dev) fonctionnent très bien ainsi. Chaque icône est un fichier technique simple, quelques lignes de code : n'importe quel designer peut corriger un trait ou proposer une nouvelle icône.
+<p><strong>Question soulevée&#8239;:</strong> une ressource gratuite mais non modifiable peut-elle être considérée comme un commun&#8239;?</p>
 
-## L'illusion de l'inclusion
+<p><strong>Hypothèse&#8239;:</strong> ce qui distingue un commun d'un service gratuit, ce n'est pas le prix. C'est la possibilité de modifier la ressource, donc l'accès aux fichiers sources.</p>
 
-### Le design sous tutelle technique
+## Ce qui marche : des fichiers sources ouverts et simples à reprendre
 
-Contribuer à des projets collaboratifs comme [Blender](https://www.blender.org) ou [OpenFisca](https://openfisca.org) demande des compétences de développeur : programmer en Python, maîtriser des mathématiques, utiliser Git. Contribuer à OpenFisca exige en plus de comprendre les textes de loi que le code traduit.
+### Les formats simples favorisent l'appropriation
 
-### Des projets puissants, peu designés
+<p>La bibliothèque d'icônes <a href="https://lucide.dev">Lucide</a> et l'outil de création <a href="https://penpot.app">Penpot</a> fonctionnent comme des communs. Leurs fichiers sont des fichiers techniques simples, écrits en lignes de code (SVG, CSS, HTML). Un designer peut corriger un trait, modifier une forme ou ajouter une icône sans logiciel propriétaire ni abonnement. Arnaud Levy, développeur et designer chez Noesya, insiste sur cette cohérence d'ensemble, qui fait qu'une icône ajoutée par un tiers tient encore debout à côté des autres (voir son verbatim plus bas).</p>
 
-Les développeurs qui maintiennent ces projets sont rarement formés au design, et les profils purement graphiques en sont de fait exclus. On obtient des outils d'un haut niveau d'ingénierie, mais à l'interface difficile, faute de designers capables de travailler sur des projets aussi complexes. Le design libre se révèle alors moins démocratique que technocratique.
+### Un design libre partage les sources, pas seulement le résultat
 
-Ces projets ont aussi besoin d'être hébergés et entretenus, ce qui pose la question de leur financement.
+<p>Les projets qui fonctionnent comme des communs partagent leurs fichiers de travail, leur code et leur documentation. C'est le cas de Penpot et de nombreux projets hébergés sur GitHub. Chacun peut comprendre comment la ressource a été produite, la corriger et la réutiliser dans un autre contexte. Cela rejoint la définition de l'open design&#8239;: consulter, utiliser, modifier et redistribuer.</p>
+
+<p><strong>Question soulevée&#8239;:</strong> la simplicité technique des fichiers suffit-elle à rendre un projet accessible à tous&#8239;?</p>
+
+<p><strong>Hypothèse&#8239;:</strong> les formats ouverts et simples sont une condition nécessaire de l'appropriation, mais pas une condition suffisante.</p>
+
+## L'illusion de l'inclusion : le design sous tutelle de l'ingénierie
+
+### Contribuer exige souvent des compétences techniques
+
+<p>On dit d'un projet qu'il est « ouvert à tous », mais pour y contribuer, il faut maîtriser des outils de développement. Participer à <a href="https://www.blender.org">Blender</a> ou à <a href="https://openfisca.org">OpenFisca</a> demande de savoir programmer (Python) et d'utiliser Git, un outil de gestion de versions. Contribuer à OpenFisca exige en plus de comprendre les textes de loi que le code traduit. L'ouverture juridique existe, mais l'ouverture pratique reste limitée à certains profils.</p>
+
+### Les profils graphiques sont peu présents, et cela se voit dans les produits
+
+<p>Les développeurs qui font vivre ces projets sont rarement formés au design. Les profils graphiques ont peu de place dans des projets aussi techniques. Les outils sont alors conçus pour leurs fonctionnalités, avec peu de travail sur l'interface et l'expérience utilisateur. Cela pose la question de la nature du commun&#8239;: démocratique ou technocratique&#8239;?</p>
+
+<p>Deux personnes interrogées le disent sans détour&#8239;: pour Morgane Chevalier, designer stratégique spécialisée dans le numérique d'intérêt général, les projets libres comptent souvent zéro designer&#8239;; pour Julien Taquet, les designers se sont longtemps fait écarter des logiciels. Leurs verbatims sont cités plus bas.</p>
+
+<p><strong>Question soulevée&#8239;:</strong> un projet ouvert à tous sur le papier l'est-il vraiment si seuls les profils techniques peuvent y contribuer&#8239;?</p>
+
+<p><strong>Hypothèse&#8239;:</strong> l'ouverture d'un design commun dépend autant de la facilité à y participer que du statut juridique de ses fichiers.</p>
+
+## Conclusion
+
+<p>Une ressource est libre si elle est modifiable, si ses sources sont accessibles et si des profils variés, dont les designers, peuvent s'en saisir. Sans ces conditions, l'ouverture reste affichée plus que vécue.</p>
+
+<div class="chantier">
+<p>Illustrations à ajouter, avec leurs légendes&#8239;: l'éditeur de Blush et la collection Humaaans&#8239;; les options de téléchargement de Blush, où PNG moyen, PNG grand et SVG sont réservés à l'offre payante&#8239;; la page d'une illustration CocoMaterial téléchargeable en SVG&#8239;; une icône Lucide et son code SVG&#8239;; l'onglet « Inspect » de Penpot&#8239;; le dépôt GitHub de Lucide&#8239;; le calcul des allocations familiales en Python dans OpenFisca&#8239;; le guide d'accueil des nouveaux contributeurs de Blender.</p>
+</div>
