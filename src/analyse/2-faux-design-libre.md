@@ -15,23 +15,30 @@ permalink: /analyse/faux-design-libre/
 
 <p>Des plateformes comme Blush proposent d'assembler des morceaux d'illustrations, un peu comme des Lego : personnages, poses, vêtements, accessoires. L'utilisateur obtient un visuel sans savoir dessiner. Mais il reste dans le cadre prévu : s'il a besoin d'un dessin absent du kit, l'outil ne lui permet pas de le créer. Comme de nombreux sites utilisent les mêmes collections, les visuels se ressemblent d'un site à l'autre. L'utilisateur consomme le design, il ne le fabrique pas.</p>
 
-<ul>
-  <li><strong>Bibliographie :</strong> « Le style Humaaans se retrouve partout sur le web, dans les sites d'entreprises comme de santé, et reste assez générique. » (rigorousthemes.com)</li>
-</ul>
+<p><strong>Bibliographie</strong> : « Le style Humaaans se retrouve partout sur le web, dans les sites d'entreprises comme de santé, et reste assez générique. » (rigorousthemes.com)</p>
 
-<p><em>Éditeur de Blush. L'utilisateur compose une illustration à partir d'éléments prédéfinis (collection Humaaans)</em></p>
+<figure class="capture">
+  <img src="/assets/captures/blush-editeur.png" alt="Éditeur de Blush : une illustration composée à partir d'éléments prédéfinis de la collection Humaaans" width="1837" height="950" loading="lazy">
+  <figcaption>Éditeur de Blush. L'utilisateur compose une illustration à partir d'éléments prédéfinis (collection Humaaans)</figcaption>
+</figure>
 
 <h3>Observation 2 : Les fichiers modifiables ne sont pas toujours accessibles</h3>
 
 <p>Sur Blush, les images de base se téléchargent gratuitement. Les fichiers modifiables (SVG) sont payants. La ressource est donc gratuite à utiliser telle quelle, mais pas à modifier. Elle ne remplit pas les critères du libre. À l'inverse, CocoMaterial propose ses illustrations en format modifiable. Chacun peut les adapter et les recomposer.</p>
 
-<p><em>Options de téléchargement de Blush. Moyen et Grand PNG ainsi que SVG sont réservés à l'offre payante</em></p>
+<figure class="capture">
+  <img src="/assets/captures/blush-telechargement.png" alt="Options de téléchargement de Blush : PNG moyen, PNG grand et SVG sont marqués comme payants" width="711" height="430" loading="lazy">
+  <figcaption>Options de téléchargement de Blush. Moyen et Grand PNG ainsi que SVG sont réservés à l'offre payante</figcaption>
+</figure>
 
-<p><em>Page d'une illustration CocoMaterial, téléchargeable en SVG modifiable</em></p>
+<figure class="capture">
+  <img src="/assets/captures/cocomaterial-svg.png" alt="Page d'une illustration CocoMaterial, avec le bouton de téléchargement du fichier SVG" width="1821" height="830" loading="lazy">
+  <figcaption>Page d'une illustration CocoMaterial, téléchargeable en SVG modifiable</figcaption>
+</figure>
 
-<p><strong>Question soulevée :</strong> une ressource gratuite mais non modifiable peut-elle être considérée comme un commun ?</p>
+<p><strong>Question soulevée</strong> : une ressource gratuite mais non modifiable peut-elle être considérée comme un commun ?</p>
 
-<p><strong>Hypothèse :</strong> ce qui distingue un commun d'un service gratuit, ce n'est pas le prix. C'est la possibilité de modifier la ressource, donc l'accès aux fichiers sources.</p>
+<p><strong>Hypothèse</strong> : ce qui distingue un commun d'un service gratuit, ce n'est pas le prix. C'est la possibilité de modifier la ressource, donc l'accès aux fichiers sources.</p>
 
 <h2>2.2 Ce qui marche : des fichiers sources ouverts et simples à reprendre</h2>
 
@@ -46,9 +53,15 @@ permalink: /analyse/faux-design-libre/
   <figcaption>Arnaud Levy, développeur et designer chez Noesya</figcaption>
 </figure>
 
-<p><em>Une icône Lucide et son code SVG. Quelques lignes de texte suffisent à décrire et modifier l'icône</em></p>
+<figure class="capture">
+  <img src="/assets/captures/lucide-icone-code.png" alt="Une icône Lucide affichée à côté de son code SVG" width="1329" height="473" loading="lazy">
+  <figcaption>Une icône Lucide et son code SVG. Quelques lignes de texte suffisent à décrire et modifier l'icône</figcaption>
+</figure>
 
-<p><em>Onglet « Inspect » de Penpot. Chaque élément est décrit dans des standards du web (CSS, SVG)</em></p>
+<figure class="capture">
+  <img src="/assets/captures/penpot-inspect.png" alt="Onglet Inspect de Penpot : les propriétés CSS et SVG d'un élément sélectionné" width="1534" height="741" loading="lazy">
+  <figcaption>Onglet « Inspect » de Penpot. Chaque élément est décrit dans des standards du web (CSS, SVG)</figcaption>
+</figure>
 
 <h3>Observation 2 : Un design libre partage les sources, pas seulement le résultat</h3>
 
@@ -59,11 +72,14 @@ permalink: /analyse/faux-design-libre/
   <figcaption>Julien Taquet, designer et mainteneur de Paged.js</figcaption>
 </figure>
 
-<p><em>Dépôt GitHub de Lucide. Les sources sont publiques et chacun peut proposer une contribution</em></p>
+<figure class="capture">
+  <img src="/assets/captures/lucide-depot.png" alt="Dépôt GitHub de Lucide : liste des fichiers sources et bouton de contribution" width="1248" height="746" loading="lazy">
+  <figcaption>Dépôt GitHub de Lucide. Les sources sont publiques et chacun peut proposer une contribution</figcaption>
+</figure>
 
-<p><strong>Question soulevée :</strong> la simplicité technique des fichiers suffit-elle à rendre un projet accessible à tous ?</p>
+<p><strong>Question soulevée</strong> : la simplicité technique des fichiers suffit-elle à rendre un projet accessible à tous ?</p>
 
-<p><strong>Hypothèse :</strong> les formats ouverts et simples sont une condition nécessaire de l'appropriation, mais pas une condition suffisante.</p>
+<p><strong>Hypothèse</strong> : les formats ouverts et simples sont une condition nécessaire de l'appropriation, mais pas une condition suffisante.</p>
 
 <h2>2.3 L'illusion de l'inclusion : le design sous tutelle de l'ingénierie</h2>
 
@@ -73,9 +89,15 @@ permalink: /analyse/faux-design-libre/
 
 <p>On dit d'un projet qu'il est « ouvert à tous », mais pour y contribuer, il faut maîtriser des outils de développement. Participer à Blender ou à OpenFisca demande de savoir programmer (Python) et d'utiliser Git, un outil de gestion de versions. L'ouverture juridique existe, mais l'ouverture pratique reste limitée à certains profils.</p>
 
-<p><em>Calcul des allocations familiales écrit en Python dans OpenFisca. Contribuer à ce projet demande de savoir programmer</em></p>
+<figure class="capture">
+  <img src="/assets/captures/openfisca-python.png" alt="Code Python d'OpenFisca calculant les allocations familiales" width="972" height="737" loading="lazy">
+  <figcaption>Calcul des allocations familiales écrit en Python dans OpenFisca. Contribuer à ce projet demande de savoir programmer</figcaption>
+</figure>
 
-<p><em>Guide d'accueil des nouveaux contributeurs de Blender. La première étape consiste à compiler le logiciel</em></p>
+<figure class="capture">
+  <img src="/assets/captures/blender-guide-contributeurs.png" alt="Guide d'accueil des nouveaux contributeurs de Blender, dont la première étape est de compiler le logiciel" width="685" height="417" loading="lazy">
+  <figcaption>Guide d'accueil des nouveaux contributeurs de Blender. La première étape consiste à compiler le logiciel</figcaption>
+</figure>
 
 <h3>Observation 2 : Les profils graphiques sont peu présents, et cela se voit dans les produits</h3>
 
@@ -91,9 +113,9 @@ permalink: /analyse/faux-design-libre/
   <figcaption>Julien Taquet, designer et mainteneur de Paged.js</figcaption>
 </figure>
 
-<p><strong>Question soulevée :</strong> un projet ouvert à tous sur le papier l'est-il vraiment si seuls les profils techniques peuvent y contribuer ?</p>
+<p><strong>Question soulevée</strong> : un projet ouvert à tous sur le papier l'est-il vraiment si seuls les profils techniques peuvent y contribuer ?</p>
 
-<p><strong>Hypothèse :</strong> l'ouverture d'un design commun dépend autant de la facilité à y participer que du statut juridique de ses fichiers.</p>
+<p><strong>Hypothèse</strong> : l'ouverture d'un design commun dépend autant de la facilité à y participer que du statut juridique de ses fichiers.</p>
 
 <h2>Conclusion</h2>
 

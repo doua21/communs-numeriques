@@ -1,0 +1,14 @@
+Captures d'écran reproduites à titre de citation.
+
+Ces images sont des captures d'écran de pages web existantes (Blush, CocoMaterial,
+Lucide, Penpot, GitHub, OpenFisca, Blender). Elles sont reproduites dans ce site
+universitaire à titre d'illustration et de commentaire critique des pratiques
+décrites dans l'enquête, et non comme ressources réutilisables.
+
+Les droits sur chaque interface reproduite restent ceux de ses auteurs et
+éditeurs, cités dans la légende de chaque capture. Aucune licence n'est accordée
+par ce site sur ces images : pour les réutiliser, adressez-vous à leurs auteurs.
+
+Ce fichier existe pour la spécification REUSE : il documente le fait que ces
+fichiers ne relèvent pas d'une licence libre, plutôt que de laisser croire
+qu'ils en auraient une.

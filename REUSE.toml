@@ -49,6 +49,18 @@ SPDX-License-Identifier = "ISC"
 path = "src/assets/illustrations/*.svg"
 SPDX-FileCopyrightText = "Esther Moreno, Kaleidos <https://cocomaterial.com>"
 SPDX-License-Identifier = "LicenseRef-CocoMaterial"
+[[annotations]]
+path = "src/assets/captures/*.png"
+SPDX-FileCopyrightText = [
+  "Blush <https://blush.design>",
+  "Esther Moreno, Kaleidos <https://cocomaterial.com>",
+  "Lucide Contributors <https://lucide.dev>",
+  "Kaleidos <https://penpot.app>",
+  "OpenFisca <https://openfisca.org>",
+  "Blender Foundation <https://www.blender.org>",
+]
+SPDX-License-Identifier = "LicenseRef-Citation"
+
 
 # Fichiers de données qui contiennent du texte rédigé, et non du code :
 # ils suivent la licence des textes, malgré l'annotation MIT de src/_data/**.

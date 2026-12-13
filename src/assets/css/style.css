@@ -2085,3 +2085,30 @@ button.bouton-modifier {
   inset-inline: 0;
   inset-block: min(0px, calc(50% - 22px));
 }
+
+/* Captures d'écran des cas étudiés : le cadre remplace l'image tant qu'elle
+   n'a pas été déposée dans src/assets/captures/. */
+.capture {
+  margin: 2rem 0;
+}
+.capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--trait);
+}
+.capture__vide {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  border: 1px dashed var(--trait);
+  color: var(--encre);
+  opacity: 0.55;
+  font-family: var(--titre);
+  font-size: 0.95rem;
+}
+.capture figcaption {
+  margin-block-start: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
