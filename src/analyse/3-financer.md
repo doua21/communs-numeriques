@@ -15,6 +15,12 @@ permalink: /analyse/financer/
 
 <p>Poly Haven propose une bibliothèque de modèles 3D, de textures et d'images HDRI. Le stockage et la diffusion de ces fichiers font partie des besoins techniques du projet. Poly Haven présente d'ailleurs le financement de ces activités comme un moyen de poursuivre la création et la mise à disposition de ressources.</p>
 
+<figure class="capture">
+  <img src="/assets/captures/polyhaven-accueil.jpg" alt="Page d'accueil de Poly Haven : bibliothèque publique de HDRI, textures et modèles 3D" width="1600" height="905" loading="lazy">
+  <img src="/assets/captures/polyhaven-textures.png" alt="Catalogue des textures de Poly Haven, en grille de vignettes" width="980" height="510" loading="lazy">
+  <figcaption>Poly Haven met à disposition une bibliothèque de ressources 3D, de textures et de HDRI. La mise à disposition de ces fichiers nécessite des capacités de stockage et de téléchargement importantes. Le projet doit donc trouver des moyens de financer non seulement la création des ressources, mais également leur hébergement et leur diffusion.</figcaption>
+</figure>
+
 <h3>Observation 2. Le maintien des ressources nécessite du travail humain</h3>
 
 <p>Les projets doivent aussi consacrer du temps à la correction des erreurs, à la mise à jour des ressources, à la documentation et au suivi des contributions.</p>
@@ -34,6 +40,10 @@ permalink: /analyse/financer/
 <p>Poly Haven propose des collections appelées « Vaults ». Ces ressources sont accessibles en avance aux personnes qui soutiennent le projet sur Patreon. Lorsque l'objectif de financement est atteint, elles sont mises à disposition de tous.</p>
 
 <p>Ce fonctionnement associe une période d'accès réservé à une mise à disposition publique après l'atteinte d'un objectif financier. Les ressources des Vaults sont ensuite publiées sous licence CC0.</p>
+
+<figure class="capture">
+  <div class="capture__vide">capture du système Vault à insérer</div>
+</figure>
 
 <p><strong>Question soulevée</strong> : comment financer la création et le maintien des ressources tout en permettant leur accès à tous ?</p>
 

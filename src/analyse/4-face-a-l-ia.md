@@ -25,6 +25,10 @@ permalink: /analyse/face-a-l-ia/
 
 <h3>Exemple: les polices de caractères de Velvetyne</h3>
 
+<figure class="capture">
+  <img src="/assets/captures/velvetyne.png" alt="Page d'accueil de la fonderie Velvetyne, avec ses spécimens de caractères et ses liens de téléchargement" width="1500" height="1000" loading="lazy">
+</figure>
+
 <p>Velvetyne met à disposition des polices de caractères sous licences libres, dont certaines sous licence OFL. Cette licence autorise l'utilisation des polices dans des créations personnelles et commerciales. Elle prévoit aussi des conditions particulières pour leur modification et leur redistribution.</p>
 
 <p>Cet exemple permet d'étudier les conditions de réutilisation d'une ressource graphique. Il ne permet pas d'affirmer que ces polices ont été utilisées pour entraîner un modèle d'IA.</p>
@@ -54,6 +58,10 @@ permalink: /analyse/face-a-l-ia/
 <h3>Observation 2. L'IA élargit l'échelle et la nature de ces réutilisations.</h3>
 
 <p>Avec l'essor de l'IA générative, les créations peuvent être utilisées non seulement comme des ressources directement intégrées à un projet, mais aussi comme des données servant à entraîner des modèles capables de produire de nouvelles images ou propositions graphiques.</p>
+
+<figure class="capture">
+  <img src="/assets/captures/laion-5b.png" alt="Démonstration de recherche d'images par le texte dans LAION-5B (knn5.laion.ai)" width="1500" height="844" loading="lazy">
+</figure>
 
 <h3>Observation 2. Les jeux de données d'IA regroupent des milliards de paires image-texte.</h3>
 
