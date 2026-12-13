@@ -89,59 +89,27 @@ illustrations:
   <li>Dans quelle mesure les licences libres encadrent-elles la réutilisation des créations par les systèmes d’intelligence artificielle ?</li>
 </ul>
 
-<h2>4. Annonce du plan</h2>
+<h2>L'analyse</h2>
 
 <p>Ce rapport s’articule en quatre parties :</p>
 
-<ul>
-  <li><strong>Faire du design un commun</strong> : ce qui définit la vocation sociale et le cadre juridique d’une ressource libre.</li>
-  <li><strong>Les conditions techniques de l’appropriation</strong> : ce qui distingue les outils modifiables des plateformes fermées et ce qui freine la contribution des designers.</li>
-  <li><strong>Financer et maintenir le design en commun</strong> : ce qui coûte dans la gestion d’un commun et les modèles économiques mobilisés pour le pérenniser.</li>
-  <li><strong>La réutilisation des ressources de design à l’ère de l’IA</strong> : ce qui limite aujourd’hui le contrôle des créateurs face aux jeux de données et aux usages commerciaux.</li>
-</ul>
-
-<h2>Trois murs</h2>
-
-<p>L'idéal d'un design entièrement ouvert, que chacun peut reprendre et transformer sans condition, se heurte à trois obstacles.</p>
-
-{#- Les trois murs se dressent quand la section arrive à l'écran (assets/js/accueil.js),
-    et chacun s'ouvre comme une porte sur la partie de l'analyse qui le traite. #}
-{%- set murs = [
-  { titre: "La technique", illustration: "device_desktop_working_code.svg", partie: 2, texte: "« Ouvert à tous », mais pour participer il faut souvent maîtriser des outils de développeur. Ces communs sont-ils démocratiques ou technocratiques&#8239;?" },
-  { titre: "L'argent", illustration: "investor_5.svg", partie: 3, texte: "Une ressource gratuite doit quand même payer son créateur et les serveurs qui l'hébergent. La gratuité totale n'existe pas." },
-  { titre: "L'aspiration par l'IA", illustration: "ai.svg", partie: 4, texte: "Les fichiers libres, partagés pour d'autres humains, servent aussi à entraîner des modèles d'IA commerciaux, sans retour vers celles et ceux qui les ont créés." }
-] %}
-<ul class="murs">
-  {%- for mur in murs %}
-  {%- for p in collections.parties %}{% if p.data.ordre == mur.partie %}
-  <li class="mur">
-    {#- Le passage découvert derrière la porte mène aussi à la partie. Pour le clavier et
-        les lecteurs d'écran, c'est le lien « Lire la partie » qui compte : celui-ci est
-        ignoré par eux. #}
-    <a class="mur__passage" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
-      <span class="mur__numero">Partie {{ p.data.ordre }}</span>
-      <span class="mur__titre-partie">{{ p.data.title }}</span>
-    </a>
-    <div class="mur__face">
-      <img src="/assets/illustrations/{{ mur.illustration }}" alt="" width="88" height="88">
-      <h3>{{ mur.titre }}</h3>
-      <p>{{ mur.texte | safe }}</p>
-      <a class="mur__lien" href="{{ p.url }}">Lire la partie {{ p.data.ordre }}<span class="visuellement-masque"> : {{ p.data.title }}</span></a>
-    </div>
-  </li>
-  {%- endif %}{% endfor %}
-  {%- endfor %}
-</ul>
-
-<h2>L'analyse</h2>
-
 <ol class="sommaire">
-  {%- for partie in collections.parties %}
   <li>
-    <a href="{{ partie.url }}">{{ partie.data.title }}</a>
-    <p>{{ partie.data.description }}</p>
+    <a href="/analyse/faire-du-design-un-commun/">Faire du design un commun</a>
+    <p>ce qui définit la vocation sociale et le cadre juridique d’une ressource libre.</p>
   </li>
-  {%- endfor %}
+  <li>
+    <a href="/analyse/faux-design-libre/">Les conditions techniques de l’appropriation</a>
+    <p>ce qui distingue les outils modifiables des plateformes fermées et ce qui freine la contribution des designers.</p>
+  </li>
+  <li>
+    <a href="/analyse/financer/">Financer et maintenir le design en commun</a>
+    <p>ce qui coûte dans la gestion d’un commun et les modèles économiques mobilisés pour le pérenniser.</p>
+  </li>
+  <li>
+    <a href="/analyse/face-a-l-ia/">La réutilisation des ressources de design à l’ère de l’IA</a>
+    <p>ce qui limite aujourd’hui le contrôle des créateurs face aux jeux de données et aux usages commerciaux.</p>
+  </li>
 </ol>
 
 <p>Et pour finir&#8239;: <a href="/ouvertures/">le design libre peut-il survivre sans renoncer à son ouverture&#8239;?</a></p>
