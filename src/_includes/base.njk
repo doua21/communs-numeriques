@@ -1,4 +1,4 @@
-{%- set lienModifier = site.forge + "/" + site.depot + "/-/edit/" + site.branche + "/" + (page.inputPath | cheminDepot) -%}
+{%- set lienModifier = site.forge + "/" + site.depot + "/edit/" + site.branche + "/" + (page.inputPath | cheminDepot) -%}
 {#- Chaque pièce déclare les éléments de la page qu'elle désigne (cibles) et la couche
     où elle se soulève quand on démonte la page : texte, titres, icones, illustrations. #}
 {%- set blocsDeTexte = ":scope > :is(p, ul, ol, blockquote, table, dl, pre, div), :scope > section > :is(p, ul, ol, dl, table)" -%}
@@ -60,7 +60,7 @@
         <span>Réutiliser</span>
       </button>
       {%- endif %}
-      {#- GitLab s'ouvre dans un nouvel onglet : la page reste ouverte à côté de l'éditeur. #}
+      {#- La forge s'ouvre dans un nouvel onglet : la page reste ouverte à côté de l'éditeur. #}
       <a class="bouton-modifier" href="{{ lienModifier }}" target="_blank" rel="noopener">
         {{ "src/assets/icons/pencil.svg" | svgEnLigne | safe }}
         <span>Modifier<span class="visuellement-masque"> (s'ouvre dans un nouvel onglet)</span></span>
@@ -105,7 +105,7 @@
         <ol class="historique__liste">
           {%- for v in versions.slice(0, maxVersions) %}
           <li>
-            <a class="historique__message" href="{{ site.forge }}/{{ site.depot }}/-/commit/{{ v.hash }}">{{ v.message }}</a>
+            <a class="historique__message" href="{{ site.forge }}/{{ site.depot }}/commit/{{ v.hash }}">{{ v.message }}</a>
             <span class="historique__meta">{{ v.auteur }}, <time datetime="{{ v.date }}">{{ v.dateLisible }}</time></span>
           </li>
           {%- endfor %}
@@ -113,7 +113,7 @@
         {%- if versions.length > maxVersions %}
         <p>Et {{ versions.length - maxVersions }} version{% if versions.length - maxVersions > 1 %}s{% endif %} plus ancienne{% if versions.length - maxVersions > 1 %}s{% endif %}.</p>
         {%- endif %}
-        <p><a href="{{ site.forge }}/{{ site.depot }}/-/commits/{{ site.branche }}/{{ page.inputPath | cheminDepot }}">Tout l'historique sur {{ site.nomForge }}</a></p>
+        <p><a href="{{ site.forge }}/{{ site.depot }}/commits/{{ site.branche }}/{{ page.inputPath | cheminDepot }}">Tout l'historique sur {{ site.nomForge }}</a></p>
         {%- else %}
         <p>Cette page n'a pas encore été enregistrée dans l'historique du dépôt.</p>
         {%- endif %}
@@ -125,7 +125,7 @@
   {#- Réutiliser la page : la mention de source à reproduire, et le texte source.
       Panneau ouvert par le bouton du bandeau ; Échap ou un clic à côté le referment. #}
   {%- if annotationTexte %}
-  {%- set urlPage = (urlSite + page.url) if urlSite else (site.forge + "/" + site.depot + "/-/blob/" + site.branche + "/" + cheminSource) %}
+  {%- set urlPage = (urlSite + page.url) if urlSite else (site.forge + "/" + site.depot + "/blob/" + site.branche + "/" + cheminSource) %}
   {%- set estCcBySa = annotationTexte.licence == "CC-BY-SA-4.0" %}
   <section id="reutiliser" class="reutiliser" popover aria-labelledby="titre-reutiliser">
     <div class="reutiliser__entete">
@@ -153,7 +153,7 @@
         {{ "src/assets/icons/copy.svg" | svgEnLigne | safe }}
         <span>Copier la mention</span>
       </button>
-      <a class="bouton-secondaire" href="{{ site.forge }}/{{ site.depot }}/-/raw/{{ site.branche }}/{{ cheminSource }}?inline=false">
+      <a class="bouton-secondaire" href="{{ site.forge }}/{{ site.depot }}/raw/{{ site.branche }}/{{ cheminSource }}">
         {{ "src/assets/icons/download.svg" | svgEnLigne | safe }}
         <span>{% if cheminSource.endsWith(".md") %}Télécharger le texte (Markdown){% else %}Télécharger le code source de la page{% endif %}</span>
       </a>
@@ -167,7 +167,7 @@
       le panneau « Proposer » les met en forme pour les transmettre au groupe.
       Sans JavaScript, « Modifier » mène directement à l'éditeur de la forge. #}
   <section class="brouillon" aria-labelledby="titre-brouillon" data-brouillon
-    data-ticket="{{ site.forge }}/{{ site.depot }}/-/issues/new"
+    data-ticket="{{ site.forge }}/{{ site.depot }}/issues/new"
     data-titre="{{ title or site.titre }}"
     data-source="{{ cheminSource }}" hidden>
     <div class="brouillon__texte">
@@ -202,7 +202,7 @@
     <ol class="proposition__etapes">
       <li>
         <p><strong>Le plus simple&nbsp;: un ticket sur {{ site.nomForge }}.</strong> Vos changements y sont déjà écrits, il reste à valider. Il faut un compte {{ site.nomForge }}, gratuit.</p>
-        <a class="bouton-modifier" href="{{ site.forge }}/{{ site.depot }}/-/issues/new" target="_blank" rel="noopener" data-lien-ticket>
+        <a class="bouton-modifier" href="{{ site.forge }}/{{ site.depot }}/issues/new" target="_blank" rel="noopener" data-lien-ticket>
           {{ "src/assets/icons/send.svg" | svgEnLigne | safe }}
           <span>Ouvrir le ticket<span class="visuellement-masque"> (s'ouvre dans un nouvel onglet)</span></span>
         </a>

@@ -59,11 +59,11 @@ permalink: /analyse/face-a-l-ia/
 
 <p>Avec l'essor de l'IA générative, les créations peuvent être utilisées non seulement comme des ressources directement intégrées à un projet, mais aussi comme des données servant à entraîner des modèles capables de produire de nouvelles images ou propositions graphiques.</p>
 
+<h3>Observation 3. Les jeux de données d'IA regroupent des milliards de paires image-texte.</h3>
+
 <figure class="capture">
   <img src="/assets/captures/laion-5b.png" alt="Démonstration de recherche d'images par le texte dans LAION-5B (knn5.laion.ai)" width="1500" height="844" loading="lazy">
 </figure>
-
-<h3>Observation 2. Les jeux de données d'IA regroupent des milliards de paires image-texte.</h3>
 
 <p>LAION-5B est un jeu de données qui rassemble environ 5,85 milliards de paires image-texte. Il a été constitué à partir de contenus trouvés sur le Web et conçu pour la recherche sur les modèles associant images et textes.</p>
 
