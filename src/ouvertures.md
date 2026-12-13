@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Ouvertures
-description: Le design libre peut-il survivre sans renoncer à son ouverture ?
+description: Le design libre peut-il durer sans renoncer à son ouverture ?
 permalink: /ouvertures/
 ---
 
