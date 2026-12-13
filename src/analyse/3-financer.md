@@ -41,8 +41,8 @@ permalink: /analyse/financer/
 
 <p>Ce fonctionnement associe une période d'accès réservé à une mise à disposition publique après l'atteinte d'un objectif financier. Les ressources des Vaults sont ensuite publiées sous licence CC0.</p>
 
-<figure class="capture">
-  <div class="capture__vide">capture du système Vault à insérer</div>
+<figure class="capture capture--portrait">
+  <img src="/assets/captures/polyhaven-vault.png" alt="Fiche d'une ressource du Vault de Poly Haven : « Vaulted Asset », à débloquer en soutenant le projet sur Patreon, avant sa publication sous licence CC0" width="716" height="1100" loading="lazy">
 </figure>
 
 <p><strong>Question soulevée</strong> : comment financer la création et le maintien des ressources tout en permettant leur accès à tous ?</p>

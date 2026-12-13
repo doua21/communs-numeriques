@@ -2136,3 +2136,10 @@ button.bouton-modifier {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Une capture verticale (une fiche, un écran de téléphone) ne s'étale pas sur
+   toute la largeur : elle resterait lisible mais prendrait tout l'écran. */
+.capture--portrait {
+  max-width: 24rem;
+  margin-inline: auto;
+}
