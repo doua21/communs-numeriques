@@ -1,6 +1,6 @@
 ---
 title: Financer et maintenir le design en commun
-description: Payer celles et ceux qui créent sans fermer l'accès, et voir où finit la valeur produite.
+description: Ce qui coûte dans la gestion d’un commun et les modèles économiques mobilisés pour le pérenniser.
 ordre: 3
 permalink: /analyse/financer/
 ---

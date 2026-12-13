@@ -1,6 +1,6 @@
 ---
 title: La réutilisation des ressources de design à l'ère de l'IA
-description: Partager son travail, est-ce encore pouvoir encadrer sa réutilisation pour entraîner une IA ?
+description: Ce qui limite aujourd’hui le contrôle des créateurs face aux jeux de données et aux usages commerciaux.
 ordre: 4
 permalink: /analyse/face-a-l-ia/
 ---
