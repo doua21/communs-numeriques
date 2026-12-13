@@ -1,6 +1,6 @@
 ---
-title: Le faux design libre vs ce qui marche
-description: Des plateformes se disent libres mais limitent la création ; d'autres projets fonctionnent vraiment comme des communs.
+title: Les conditions techniques de l’appropriation
+description: Ce qui distingue les outils modifiables des plateformes fermées et ce qui freine la contribution des designers.
 ordre: 2
 permalink: /analyse/faux-design-libre/
 ---
