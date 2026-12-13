@@ -1,3 +1,4 @@
+it
 # Le design en commun
 
 Site de restitution d'une enquête de SHS sur l'open design (design libre et en commun), menée par des élèves de 4e année de CY école de design. Le site est publié comme un commun numérique : il n'utilise que des ressources libres, il déclare la licence de chacune, et chaque page peut être corrigée depuis la forge.
