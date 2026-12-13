@@ -15,11 +15,11 @@ permalink: /ouvertures/
 
 <h2>Ce que changerait une restriction des licences</h2>
 
-<p>Face à la réutilisation des créations par les systèmes d'IA, des créateurs envisagent des licences qui interdisent certains usages, comme l'entraînement de modèles. Or la définition du libre (Open Source Initiative) exclut toute discrimination selon le domaine d'usage. Restreindre la réutilisation pour protéger les créateurs reviendrait donc à sortir du cadre du libre. Les CC Signals, étudiés en partie 4, cherchent une autre voie : exprimer des attentes sans fermer la ressource. Une question se pose : peut-on protéger le travail des designers sans limiter la liberté d'usage qui définit le libre ?</p>
+<p>Face à la réutilisation des créations par les systèmes d'IA, des créateurs envisagent des licences qui interdisent certains usages, comme l'entraînement de modèles. Or la définition du libre (Open Source Initiative) exclut toute discrimination selon le domaine d'usage. Restreindre la réutilisation pour protéger les créateurs reviendrait donc à sortir du cadre du libre. Les CC Signals, étudiés <a href="/analyse/face-a-l-ia/">en partie 4</a>, cherchent une autre voie : exprimer des attentes sans fermer la ressource. Une question se pose : peut-on protéger le travail des designers sans limiter la liberté d'usage qui définit le libre ?</p>
 
 <h2>Ce que deviennent les projets quand le financement manque</h2>
 
-<p>Le système Vault de Poly Haven, étudié en partie 3, montre qu'un projet peut réserver un temps l'accès à certaines ressources pour financer leur production. Les designers du libre doivent aussi vivre de leur travail. Quand un projet ne peut pas les rémunérer, ils peuvent se tourner vers des entreprises qui développent des outils propriétaires. Une question se pose : comment rémunérer durablement les personnes qui produisent les communs, sans faire payer l'accès aux ressources ?</p>
+<p>Le système Vault de Poly Haven, étudié <a href="/analyse/financer/">en partie 3</a>, montre qu'un projet peut réserver un temps l'accès à certaines ressources pour financer leur production. Les designers du libre doivent aussi vivre de leur travail. Quand un projet ne peut pas les rémunérer, ils peuvent se tourner vers des entreprises qui développent des outils propriétaires. Une question se pose : comment rémunérer durablement les personnes qui produisent les communs, sans faire payer l'accès aux ressources ?</p>
 
 <h2>Question finale</h2>
 
