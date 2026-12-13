@@ -74,14 +74,3 @@ permalink: /analyse/face-a-l-ia/
 <h3>Hypothèse de la partie 4:</h3>
 
 <p>Les conditions de partage d'une ressource ne déterminent pas à elles seules les usages qui en seront faits par la suite.</p>
-
-<div class="chantier">
-<p>Ce qui manque :</p>
-</div>
-
-<ul>
-  <li>Infrastructure technique : Source/Verbatim qui confirme les besoins de stockage, d’hébergement et de téléchargement.</li>
-  <li>Travail humain: ex/verbatim pro sur le temps consacré à la maintenance</li>
-  <li>Dons & subvensions: ex précis financé par ces moyens</li>
-  <li>Réutilisation commerciale: ex concret de ressource de design réutilisée dans un produit ou service commercial.</li>
-</ul>
