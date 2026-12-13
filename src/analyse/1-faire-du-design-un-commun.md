@@ -1,6 +1,6 @@
 ---
 title: Faire du design un commun
-description: Ce qui appartient vraiment au commun, et ce qui n'en a que l'apparence.
+description: Ce qui définit la vocation sociale et le cadre juridique d’une ressource libre.
 ordre: 1
 permalink: /analyse/faire-du-design-un-commun/
 ---
@@ -21,8 +21,8 @@ permalink: /analyse/faire-du-design-un-commun/
 <p><strong>Cas d’usage :</strong></p>
 
 <ul>
-  <li><strong>CocoMaterial :</strong> cette bibliothèque d’illustrations dessinées à la main a été conçue dans une logique d’inclusion. Financé en amont par le fonds international Voice et la coopérative Moka, le projet met à disposition des ressources graphiques gratuites pour des ONG locales et des associations qui n’ont pas le budget pour commander des illustrations sur mesure.</li>
-  <li><strong>Mak’Air :</strong> dans le domaine du design industriel, ce projet né pendant la crise du COVID-19 a réuni des designers, des ingénieurs et des professionnels de santé. L’équipe a conçu un respirateur artificiel en open source dont les plans ont été rendus accessibles à tous pour répondre à la saturation des chaînes de production classiques.</li>
+  <li><strong>CocoMaterial</strong> : cette bibliothèque d’illustrations dessinées à la main a été conçue dans une logique d’inclusion. Financé en amont par le fonds international Voice et la coopérative Moka, le projet met à disposition des ressources graphiques gratuites pour des ONG locales et des associations qui n’ont pas le budget pour commander des illustrations sur mesure.</li>
+  <li><strong>Mak’Air</strong> : dans le domaine du design industriel, ce projet né pendant la crise du COVID-19 a réuni des designers, des ingénieurs et des professionnels de santé. L’équipe a conçu un respirateur artificiel en open source dont les plans ont été rendus accessibles à tous pour répondre à la saturation des chaînes de production classiques.</li>
 </ul>
 
 <h3>Observation 2 : Le partage entre pairs par l’ouverture des fichiers sources</h3>
@@ -42,19 +42,19 @@ permalink: /analyse/faire-du-design-un-commun/
 
 <p>La volonté de partager ne suffit pas à constituer un commun numérique. Des règles juridiques précises sont nécessaires pour encadrer les droits des utilisateurs dans la durée.</p>
 
-<p>Pour qu’une ressource de design (icône, typographie, composant d’interface) relève du libre, sa licence doit garantir quatre libertés : l’utilisation, l’étude, la modification et la redistribution (source : [Open Source Initiative](https://opensource.org/)).</p>
+<p>Pour qu’une ressource de design (icône, typographie, composant d’interface) relève du libre, sa licence doit garantir quatre libertés : l’utilisation, l’étude, la modification et la redistribution (source : <a href="https://opensource.org/">Open Source Initiative</a>).</p>
 
 <p>Trois types de licences reviennent dans les projets de design libre :</p>
 
 <ul>
-  <li><strong>La licence OFL (Open Font License) :</strong> utilisée pour les typographies, elle autorise leur modification, leur redistribution et leur usage commercial sous conditions.</li>
-  <li><strong>Les licences MIT et ISC :</strong> utilisées pour le code de composants d’interface (UI) ou les bibliothèques d’icônes, elles autorisent la réutilisation et la modification avec peu de contraintes.</li>
-  <li><strong>La licence CC0 (Creative Commons Zero) :</strong> elle correspond à une renonciation aux droits dans les limites prévues par la loi et permet la réutilisation de l’œuvre sans obligation de mentionner l’auteur.</li>
+  <li><strong>La licence OFL (Open Font License)</strong> : utilisée pour les typographies, elle autorise leur modification, leur redistribution et leur usage commercial sous conditions.</li>
+  <li><strong>Les licences MIT et ISC</strong> : utilisées pour le code de composants d’interface (UI) ou les bibliothèques d’icônes, elles autorisent la réutilisation et la modification avec peu de contraintes.</li>
+  <li><strong>La licence CC0 (Creative Commons Zero)</strong> : elle correspond à une renonciation aux droits dans les limites prévues par la loi et permet la réutilisation de l’œuvre sans obligation de mentionner l’auteur.</li>
 </ul>
 
 <h3>Observation 2 : Les limites des plateformes gratuites sous licence propriétaire</h3>
 
-<p>Ce cadre juridique permet de distinguer les communs numériques des plateformes gratuites qui limitent les usages. L’évolution de la banque d’images <strong>Unsplash</strong> illustre cette frontière.</p>
+<p>Ce cadre juridique permet de distinguer les communs numériques des plateformes gratuites qui limitent les usages. L’évolution de la banque d’images Unsplash illustre cette frontière.</p>
 
 <p>À ses débuts, Unsplash publiait toutes ses photographies sous licence CC0. Chaque designer pouvait les modifier, les copier et les redistribuer sans restriction. Par la suite, la plateforme a remplacé ce cadre par sa propre « Licence Unsplash ». Les images restent gratuites au téléchargement, mais cette licence interdit de les utiliser pour créer un service concurrent.</p>
 
@@ -62,7 +62,6 @@ permalink: /analyse/faire-du-design-un-commun/
 
 <h2>Question soulevée et hypothèse de la partie 1</h2>
 
-<ul>
-  <li><strong>Question soulevée :</strong> le cadre juridique d’une licence libre suffit-il à garantir que les utilisateurs puissent s’approprier une ressource de design en pratique ?</li>
-  <li><strong>Hypothèse :</strong> la vocation sociale et la licence libre définissent le statut d’un commun sur le plan théorique et juridique, mais l’appropriation réelle dépend aussi de l’accessibilité technique des fichiers mis à disposition.</li>
-</ul>
+<p><strong>Question soulevée</strong> : le cadre juridique d’une licence libre suffit-il à garantir que les utilisateurs puissent s’approprier une ressource de design en pratique ?</p>
+
+<p><strong>Hypothèse</strong> : la vocation sociale et la licence libre définissent le statut d’un commun sur le plan théorique et juridique, mais l’appropriation réelle dépend aussi de l’accessibilité technique des fichiers mis à disposition.</p>
