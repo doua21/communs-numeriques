@@ -2112,3 +2112,27 @@ button.bouton-modifier {
   font-size: 0.95rem;
   line-height: 1.4;
 }
+
+/* Les trois murs, expliqués en tête de l'atlas : même trame que les fiches de cas. */
+.murs-atlas {
+  margin: 1.5rem 0;
+}
+.murs-atlas > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--trait);
+}
+.murs-atlas dt {
+  font-family: var(--titre);
+  font-weight: 700;
+}
+.murs-atlas dd {
+  margin: 0;
+}
+@media (max-width: 40rem) {
+  .murs-atlas > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
